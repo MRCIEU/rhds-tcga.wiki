@@ -11,7 +11,7 @@ Goal: https://github.com/MRCIEU/rhds-tcga/tree/t6
 5. Automatically update your code to consistent styling
     - Create a new branch for these changes
     - Install the `styler` package
-    - Run `styler::style_dir("scripts")
-    - Run `styler::style_dir("docs")
+    - Run `styler::style_dir("scripts")`
+    - Run `styler::style_dir("docs")`
     - Check the changes to the files and commit them in the new branch. Push the branch to Github
     - In Github make a Pull request to merge the branch to the `main` branch.
