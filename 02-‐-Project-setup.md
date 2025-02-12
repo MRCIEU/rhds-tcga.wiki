@@ -8,5 +8,5 @@ Goal: https://github.com/MRCIEU/rhds-tcga/tree/t2
 6. Add instructions in the `README.md` on how to setup the `config.env` file
 7. Move scripts to a `scripts/` folder inside the github repository
 8. Update `scripts/download-data.sh` to use the appropriate data directory in `config.env`
-9. Update `scripts/download-pan-cancer-clinical.r` to use the appropriate data directory in `config.env`
+9. Update `scripts/script.r` to use the appropriate data directory in `config.env`
 10. Use these scripts to download the data to the data directory.
