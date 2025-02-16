@@ -1,7 +1,6 @@
 Welcome to the rhds-tcga wiki!
 
-
-## Day 1: Wednesday March 12, 2025
+## Mapping to sessions
 
 |Day|Time|Session|Branch|
 |---|----|-------|------|
