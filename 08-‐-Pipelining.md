@@ -1,3 +1,7 @@
 Goal: https://github.com/MRCIEU/rhds-tcga
 
-Put all the code into a Snakemake pipeline
+1. Create a `Snakefile` in the base directory of the repository that will run all steps in the analysis
+2. Add instructions for running the pipeline to the `README.md` file
+3. Push the `Snakefile` file and all changes to GitHub
+
+**Note:** This pipeline does not use docker
