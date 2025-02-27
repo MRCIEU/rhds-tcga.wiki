@@ -16,9 +16,8 @@ module load languages/R/4.4.1
     (**Warning:** .gitignore currently doesn't list these unwanted library files)
 7. Push all changes to GitHub including new files `renv.lock`, `.Rprofile` and `renv/*` 
 
-If you ever need to install an additional packages, install them, and then repeat steps 5-7 above.
-
-<mark><u>Actually tried this by installing the `khroma` and `phreeqc` packages, however renv refused to update the lock file when I called snapshot() saying that "The lockfile is already up to date".</u></mark>
+If you ever install additional packages, install them, and then repeat steps 5-7 above.
+<i>Note that the new packages will need to appear in your code for renv to notice the additions</i>.
 
 
 ## Conda approach (fast)
