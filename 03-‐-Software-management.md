@@ -18,7 +18,7 @@ module load languages/R/4.4.1
 
 If you ever need to install an additional packages, install them, and then repeat steps 5-7 above.
 
-<mark><u>Actually tried this with the `khroma` package, renv refused to update the lock file ...</u></mark>
+<mark><u>Actually tried this by installing the `khroma` and `phreeqc` packages, however renv refused to update the lock file when I called snapshot() saying that "The lockfile is already up to date".</u></mark>
 
 
 ## Conda approach (fast)
