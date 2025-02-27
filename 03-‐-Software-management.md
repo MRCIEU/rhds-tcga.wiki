@@ -18,6 +18,9 @@ module load languages/R/4.4.1
 
 If you ever need to install an additional packages, install them, and then repeat steps 5-7 above.
 
+<mark><u>Actually tried this with the `khroma` package, renv refused to update the lock file ...</u></mark>
+
+
 ## Conda approach (fast)
 
 Conda alternative for installing R and Bioconductor (however, won't manage versioning of packages on github).
