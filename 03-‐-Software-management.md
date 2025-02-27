@@ -8,7 +8,7 @@ module load languages/R/4.4.1
 
 2. In R, install the `renv` R package
 3. Initialise the `renv` environment using `renv::init(bioconductor="3.20")`
-4. As instructed, restart R and then install the required packages using `renv::instalL()`.  *This takes about 5 minutes.*
+4. As instructed, restart R and then install the required packages using `renv::instalL()`.  *This will take about 5 minutes.*
 5. Update `.gitignore` to avoid adding the very large library files
     (**Warning:** .gitignore currently doesn't list these unwanted library files)
 6. Push all changes to GitHub including new files `renv.lock`, `.Rprofile` and `renv/*` 
