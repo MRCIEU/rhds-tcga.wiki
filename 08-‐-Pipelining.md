@@ -5,3 +5,10 @@ Goal: https://github.com/MRCIEU/rhds-tcga
 3. Push the `Snakefile` file and all changes to GitHub
 
 **Note:** This pipeline does not use docker
+
+
+```
+module load languages/R/4.4.1
+module load languages/python/3.12.3
+pip3 install dotenv
+```
