@@ -15,7 +15,7 @@ In this session we will
 Make sure you have your **public** key available e.g. `<keyname>.pub`. It will look a bit like this: 
 
 ```
-ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQC7VkNqI32eopUYDWZVx/mux20LK9KTluJyVUxxDZWHq4H7qVs1t16Ds2uRyK+SY1uDvhSg7dZEAHuT+z4NjyLJBZGelgOieYwO2htShtKBXicjh54YtAjA+kV2tWechdIsD5S3lus9GwN/yxEbNKD1meRotjZctLkGOUItYWrEMigfyO5tYi77RglNZRf8l9fm08ELNFRQt6CmJA3mFdAkCbtRztWVctSHwKEUVepLgFlkTtHnuD4Y/E9nSQCGvcGV/t7AhMRoSuiBlmFiLMyf7dh+vRf+S5vyJ9zbEqkuVtGMk9uofaMz3s79POKF67wYOSk1iwLrxE58ncCa/D8p g.hemani@uq.edu.au
+ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQC7VkNqI32eopUYDWZVx... <email address>
 ```
 
 In the 'Settings' section of your GitHub account, go to 'SSH and GPG keys', and add your public key.
