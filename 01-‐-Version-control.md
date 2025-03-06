@@ -3,6 +3,7 @@ Goal: https://github.com/MRCIEU/rhds-tcga/tree/t1
 In this session we will
 
 - Setup SSH authentication for our GitHub accounts
+- Setting up git locally
 - Create a new GitHub repository
 - Clone the repository in our scratch space on bluecrystal4
 - Add files to the repository
@@ -33,6 +34,17 @@ If the command works you will see something like:
 ```
 Hi <username>! You've successfully authenticated, but GitHub does not provide shell access.
 ```
+
+## Setting up git locally
+
+It's useful to set global options for how git will operate:
+
+```
+git config --global user.name "YOUR NAME"
+git config --global user.email YOUR_EMAIL@DOMAIN.COM
+```
+
+Now every time you make a commit it will list your information alongside it.
 
 ## Creating a github repository for your project
 
@@ -73,7 +85,7 @@ git init
 git add README.md
 git commit -m "first commit"
 git branch -M main
-git remote add origin git@github.com:<github username>/rhds.git
+git remote add origin git@github.com:<YOUR GITHUB USERNAME>/rhds.git
 git push -u origin main
 ```
 
@@ -84,12 +96,141 @@ Line by line:
 - `git add README.md` - this **stages** the untracked `README.md` file
 - `git commit -m "first commit"` - this creates the first commit / snapshot / timepoint in the project's timeline
 - `git branch -M main` - this names the branch that we're in to be called the `main` branch. This only needs to be done at initialisation.
-- `git remote add origin git@github.com:<github username>/rhds.git` - Here we tell the git repository where its online GitHub synchronisation location is
+- `git remote add origin git@github.com:<YOUR GITHUB USERNAME>/rhds.git` - Here we tell the git repository where its online GitHub synchronisation location is
 - `git push -u origin main` - Now we push the commit that we just created to GitHub. Next time you push a commit you won't need to specify the branch, i.e. just `git push` will do.
 
-If we go back to the 
+If we go back to the GitHub page and refresh, you'll see that the repository has been initialised with a single file - a nearly empty `README.md`. 
 
+## Clone the repository
 
+Notice that our git repository is stored in scratch space on bluecrystal4 - i.e. bluecrystal4 is not backed up. This is ok, because git does the backing up for us. If we manage our git project directories well, they can be deleted with minimal issue because
+
+- All the code in the repository is backed up on GitHub
+- As we'll see later today, we'll try to keep non-git files e.g. data and results in separate directories that can be backed up.
+
+To illustrate, we'll now delete our github directory and then re-instate it:
+
+```
+cd ~
+rm -rf repo/rhds
+```
+
+Ok it's gone!
+
+Now we're going to get it back. On the GitHub repository page click on the green "Code" button, and copy the SSH URL. Now we can use that to **clone** the repository:
+
+```
+cd repo
+git clone git@github.com:<YOUR GITHUB USERNAME>/rhds.git
+```
+
+We have the exact same repository back.
+
+As long as you keep your GitHub repository in a tidy state, i.e. committing your critical changes and pushing them to GitHub, you can feel quite confident about being able to lose your local directories because they are easy to clone again.
+
+## Add files to the repository
+
+Let's add our files to the repository now. On Blackboard you should be able to download the `code1.zip` file (Day 1 / Version control). We will now download it to our local computers, copy it over to bluecrystal4, unzip it, and add the files in there to our github repository.
+
+### Using SFTP to copy files to bluecrystal4
+
+You could use something like WinSCP (Windows) or Cyberduck (Mac), which are GUI based SFTP clients. Or use the command line:
+
+```
+sftp bc4
+put code1.zip
+```
+
+### Add the files to the github repo
+
+Navigate to the git project if not there already
+
+```
+cd ~/repo/rhds
+```
+
+Copy the file over
+
+```
+cp ~/code1.zip .
+```
+
+Unzip
+
+```
+unzip code1.zip
+```
+
+Now we're in our git workflow. "Add", "Commit", "Push". Let's look at the status of our project:
+
+```
+git status
+```
+
+It tells us that there are some untracked files. First stage the files:
+
+```
+git add download-data.sh download-pan-cancer-clinical.r files.csv
+```
+
+Look at the status again `git status`. It tells us these files are new files to be committed. Now Commit:
+
+```
+git commit -m "added files"
+```
+
+We've performed the commit, providing a message about what this snapshot represents. `git status` shows that we're ahead of the main branch on Github by 1 commit. So now we have to push
+
+```
+git push
+```
+
+Now `git status` tells us that we're up to date with the remote branch on Github. 
+
+## Undoing changes
+
+A daunting aspect of git is the fear of making mistakes. Let's make some mistakes and try to rectify them:
+
+### Unintended staging
+
+Let's 'accidentally' add the `code1.zip` file
+
+```
+git add code1.zip
+```
+
+`git status` shows that it's been staged. But we don't want to stage it! Let's unstage it:
+
+```
+git reset HEAD code1.zip
+```
+
+`HEAD` represents the most recent commit of the `main` branch. We're saying - reset the status of `code1.zip` to how it was in the last commit, i.e. it wasn't staged. `git status` shows is that it's now an untracked file again.
+
+### Unintended staging and committing
+
+```
+git add code1.zip
+git commit -m code1.zip
+```
+
+Ok now `git status` says that we're ahead of the remote branch on Github. Two options to undo our changes.
+
+#### Just delete the file
+
+```
+git rm --cached code1.zip
+```
+
+the `--cached` flag means that `code1.zip` won't be deleted locally, just staged for removal from git's tracking. `git status` shows that it has been staged for removal.
+
+```
+git commit -m "removing erroneous file"
+```
+
+`git status` shows that that's done now, but we're actually 2 commits ahead of the remote branch.
+
+#### Reverting to a previous commit 
 
 
 1. Create a github repository for your project
