@@ -31,7 +31,7 @@ This performs a 'test' ssh login to github using your ssh keys. Note that in the
 If the command works you will see something like:
 
 ```
-Hi explodecomputer! You've successfully authenticated, but GitHub does not provide shell access.
+Hi <username>! You've successfully authenticated, but GitHub does not provide shell access.
 ```
 
 ## Creating a github repository for your project
@@ -57,6 +57,36 @@ For convenience, you may wish to make a symbolic link in your home directory to 
 ```
 ln -s /mnt/storage/scratch/<bc4 username>/repo repo
 ```
+
+Now let's setup the new repository in the `repo` directory:
+
+```
+mkdir repo/rhds
+cd repo/rhds
+```
+
+Now, let's get the code suggested by GitHub to turn our new directory into a git directory that is tracked by GitHub:
+
+```
+echo "# rhds" >> README.md
+git init
+git add README.md
+git commit -m "first commit"
+git branch -M main
+git remote add origin git@github.com:<github username>/rhds.git
+git push -u origin main
+```
+
+Line by line:
+
+- `echo "# rhds" >> README.md` - this is creating a new `README.md` file. It will be the first file that is tracked in the repository
+- `git init` - This creates a `.git/` directory in the `repo/rhds` directory. This is what defines it as a git project. Avoid doing anything to the `.git/` directory directly! It is managed by `git` commands
+- `git add README.md` - this **stages** the untracked `README.md` file
+- `git commit -m "first commit"` - this creates the first commit / snapshot / timepoint in the project's timeline
+- `git branch -M main` - this names the branch that we're in to be called the `main` branch. This only needs to be done at initialisation.
+- `git remote add origin git@github.com:<github username>/rhds.git` - Here we tell the git repository where its online GitHub synchronisation location is
+- `git push -u origin main` - Now we push the commit that we just created to GitHub. Next time you push a commit you won't need to specify the branch, i.e. just `git push` will do.
+
 
 
 
