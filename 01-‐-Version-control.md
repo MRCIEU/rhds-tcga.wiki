@@ -49,13 +49,13 @@ Hi <username>! You've successfully authenticated, but GitHub does not provide sh
 We are going to clone the repository on bluecrystal4. This is where we'll be developing and running our code. It's likely that you will eventually have many projects, each with its own github repository. One idea for how to organise this is to create a folder in your scratch space to host project repositories e.g.
 
 ```
-mkdir -p `/mnt/storage/scratch/<bc4 username>/repo`
+mkdir -p `/mnt/storage/scratch/$USER/repo`
 ```
 
 For convenience, you may wish to make a symbolic link in your home directory to this folder e.g.
 
 ```
-ln -s /mnt/storage/scratch/<bc4 username>/repo repo
+ln -s /mnt/storage/scratch/$USER/repo repo
 ```
 
 Now let's setup the new repository in the `repo` directory:
@@ -87,7 +87,7 @@ Line by line:
 - `git remote add origin git@github.com:<github username>/rhds.git` - Here we tell the git repository where its online GitHub synchronisation location is
 - `git push -u origin main` - Now we push the commit that we just created to GitHub. Next time you push a commit you won't need to specify the branch, i.e. just `git push` will do.
 
-
+If we go back to the 
 
 
 
