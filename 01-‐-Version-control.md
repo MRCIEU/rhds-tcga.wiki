@@ -244,6 +244,7 @@ Look at the `git status` - it shows that `README.md` has been modified. Let's ad
 ```
 git add README.md
 git commit -a -m "another erroneous change"
+```
 
 We can use the `revert` method to return to a previous state. First, find the commit ID that you want to go back to. We can use 
 
