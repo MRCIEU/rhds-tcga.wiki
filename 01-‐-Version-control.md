@@ -232,8 +232,100 @@ git commit -m "removing erroneous file"
 
 #### Reverting to a previous commit 
 
+Let's make an accidental change to a file
 
-1. Create a github repository for your project
-2. Add your scripts to the github repository
-3. Add a `README.md` to explain about the repo and how to run the analysis
-4. Add a `.gitignore` to avoid accidentally adding `*tar.gz` or `*xlsx` files
+```
+echo "accidental change" >> README.md
+cat README.md
+```
+
+Look at the `git status` - it shows that `README.md` has been modified. Let's add and commit the change
+
+```
+git add README.md
+git commit -a -m "another erroneous change"
+
+We can use the `revert` method to return to a previous state. First, find the commit ID that you want to go back to. We can use 
+
+```
+git log
+```
+
+to see all the commits that have been made. The commit with the message `removing erroneous file` is the state that I want to return to. On my computer it has the hash `36116608eb11cb596bae516689031e03c8c246ec`, but this is a randomly generated string so it will be different on yours. Let's revert to that commit:
+
+```
+git revert 36116608eb11cb596bae516689031e03c8c246ec
+```
+
+It will prompt you to provide a message for this, because it's treated a bit like a commit. Provide a message, then to save it type: `Esc`, `:wq`, `Enter`. Now when you look at the README.md file the change should be gone.
+
+Let's now push our commits
+
+```
+git push
+```
+
+### Unintended staging, committing and pushing
+
+Let's say we've added a file that we shouldn't have and it's been pushed to the GitHub remote branch, i.e. it's now public. Notice that if we use `git rm` or `git revert`, that file will still be in the git history. You can click on the `Commits` button on your GitHub page and it will allow you to browse to previous time points, meaning that deleting a sensitive file isn't enough. We need to **re-write history**.
+
+We'll add the `code1.zip` file again
+
+```
+git add code1.zip
+git commit -m "accidentally added code1.zip"
+git push
+```
+
+Now we want to remove any evidence of this commit from the public repository. Find the commit ID that we want to revert to using `git log` (e.g. get the one before last). Now using that commit ID:
+
+```
+git reset c28996c73c19a1ac8fb89e6203eec30a71f31db0
+```
+
+Locally, this has now deleted that commit, it's as if that snapshot never happened, e.g. see `git status` - `code1.zip` is now untracked again; and `git log` shows no evidence of the last commit with the message "accidentally added code1.zip". Try pushing:
+
+```
+git push
+```
+
+Oops we get an error - it says rejected because the tip of our branch is behind the remote. We need to re-write history by forcing the push:
+
+```
+git push --force
+```
+
+Now it works. Check on GitHub that it's done as you've expected.
+
+## `.gitignore` files
+
+One way to reduce the risk of adding files accidentally is to use a `.gitignore` file. This is a simple text file that lists filenames or filename patterns that should be ignored by git. Let's make one
+
+```
+code .gitignore
+```
+
+This should open up a new file in VS Code called `.gitignore`. Let's ignore data files, add the following lines:
+
+```
+*.zip
+*.tar.gz
+*.xlsx
+```
+
+Save the file. Notice what happens in the Folder view - the `code1.zip` file was previously marked as `U` (untracked). Now it's greyed out. If you try adding the file:
+
+
+```
+git add code1.zip
+```
+
+We get an error and the file is not staged for the next commit. It says if you really want to add this file you'll have to force it by running `git add -f code1.zip`. 
+
+Let's add the `.gitignore` file to our repo and push it.
+
+```
+git add .gitignore
+git commit -m "added gitignore"
+git push
+```
