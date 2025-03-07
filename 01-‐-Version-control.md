@@ -338,3 +338,35 @@ git add .gitignore
 git commit -m "added gitignore"
 git push
 ```
+
+## Final thoughts
+
+I use `git status` a lot, so I created a shortcut / alias in my `~/.bash_profile` to make it a bit more convenient:
+
+```
+alias g='git status | less'
+```
+
+## Wrapping up
+
+Edit your README.md file to be a bit more informative e.g.
+
+```
+code README.md
+```
+
+...make edits...
+
+Check what git thinks has been modified
+
+```
+git status
+```
+
+If all the modifications are ready for committing then you can actually do the staging and committing in one step
+
+```
+git commit -a -m "updated readme"
+git push
+```
+
