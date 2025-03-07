@@ -339,7 +339,13 @@ git commit -m "added gitignore"
 git push
 ```
 
-## Final thoughts
+## Embedding git into your workflow
+
+- Mostly you will need `git status`, `git add`, `git commit` and `git push`.
+- While it seems a bit manual to be doing this, try to think about it as a way to demarcate checkpoints in your work process. 
+- Organise your commits to relate to a particular task, such that you have a coherent timeline of activities in your git log. 
+- Use meaningful commit messages.
+- A nice side effect of embedding git into your workflow is that you can use it as a way to pause, reflect, compartmentalise complex activities into meaningful, discrete blocks.
 
 I use `git status` a lot, so I created a shortcut / alias in my `~/.bash_profile` to make it a bit more convenient:
 
