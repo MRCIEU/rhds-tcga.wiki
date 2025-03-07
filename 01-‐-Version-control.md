@@ -128,13 +128,21 @@ We have the exact same repository back.
 
 As long as you keep your GitHub repository in a tidy state, i.e. committing your critical changes and pushing them to GitHub, you can feel quite confident about being able to lose your local directories because they are easy to clone again.
 
+Finally, let's open the repo as a project in VSCode:
+
+```
+code rhds
+```
+
+This should create a new remote VS Code window on bluecrystal4, but now the working directory in Terminal is `~/repo/rhds`, and the sidebar shows the files in this directory also.
+
 ## Add files to the repository
 
 Let's add our files to the repository now. On Blackboard you should be able to download the `code1.zip` file (Day 1 / Version control). We will now download it to our local computers, copy it over to bluecrystal4, unzip it, and add the files in there to our github repository.
 
 ### Using SFTP to copy files to bluecrystal4
 
-You could use something like WinSCP (Windows) or Cyberduck (Mac), which are GUI based SFTP clients. Or use the command line:
+You could use something like WinSCP (Windows) or Cyberduck (Mac), which are GUI based SFTP clients. Or open a new local VSCode window and in the Terminal panel use the command line:
 
 ```
 sftp bc4
