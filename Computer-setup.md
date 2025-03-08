@@ -32,6 +32,16 @@ See https://code.visualstudio.com/docs/terminal/getting-started
     - Switch between terminals `cmd + shift + up/down`
     - Split a terminal
 
+### Sending text from the editor to the terminal
+
+It's sometimes convenient to be able to interactively send lines from your scripts to the terminal without having to use the mouse to copy and paste. This is possible in VSCode.
+
+1. Create a new file and choose a language (e.g. `shellscript` so that it interprets bash commands)
+2. Write a simple command such as `ls`
+3. With your cursor on the same line as the command press `alt + shift + enter`. It should open up a Terminal window and execute that command.
+
+This will also work if you select part of a line or multiple lines and press the same keyboard shortcut.
+
 ## SSH
 
 We're going to be doing the majority of this course on bluecrystal4, so we need to get comfortable with coding in that environment.
@@ -100,6 +110,8 @@ ssh-keygen -t ed25519 -C <your email address>
 ssh-keygen.exe -t ed25519 -C <your email address>
 ```
 
+It will ask you where to save it (allow the default) and ask you for a passphrase. Choose a long and easily memorably passphrase!
+
 This creates two files:
 
 - `~/.ssh/id_ed25519` - this is your **private** key. It's like a password. Don't share it with anybody!
@@ -141,7 +153,7 @@ To use these keys to authenticate login to bc4 we need to put the **public** key
     code example-project
     ```
 
-This time you should not be prompted for a password. 
+This time you might be prompted for a password for the ssh key, but you only need to enter this password once when you boot up your local computer.
 
 ## Storage
 
@@ -275,6 +287,7 @@ Though VSCode is technically a text editor, it starts to behave more like an IDE
 In the `example-project` VSCode remote window, do the following:
 
 1. Install the R extension for VSCode.
+2. Install this R package in R: `install.packages("languageserver")`
 2. Create a file in our `example-project` - e.g. `code example.R`
 3. Create a function in the file, e.g. 
 
@@ -316,31 +329,7 @@ Let's try debugging an R script. First install an R package to allow VSCode to a
 install.packages("vscDebugger", repos = "https://manuelhentschel.r-universe.dev")
 ```
 
-Next, create a file (e.g. `debugging.r`) with this code:
-
-```r
-calculate_factorial <- function(n) {
-  if (n < 0) {
-    stop("Input must be a non-negative integer")
-  }
-  
-  if (n == 0 || n == 1) {
-    return(1)
-  }
-  
-  # Intentional off-by-one error for debugging
-  result <- 1
-  for (i in 1:n-1) {  # This should be 2:n
-    result <- result * i
-  }
-  
-  return(result)
-}
-
-calculate_factorial(20)
-```
-
-This incorrectly calculates factorials. To use the debugger to examine what's going wrong:
+Our `example.R` file has a `calculate_factorial` function which sadly has a bug in it. To use the debugger to examine what's going wrong:
 
 1. Place a breakpoint at the line where `for (i in 1:n-1) {` is written. 
 2. Click the Debugger icon and click 'Run and Debug'
