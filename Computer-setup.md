@@ -60,7 +60,7 @@ We're going to be doing the majority of this course on bluecrystal4, so we need 
       User <your bc4 username>
     ```
 
-Once you save it you'll see the `bc4` option listed in the Remotes sidebar. 
+    Once you save it you'll see the `bc4` option listed in the Remotes sidebar. 
 
 3. Open a new VSCode window on bc4
 
@@ -124,6 +124,17 @@ To use these keys to authenticate login to bc4 we need to put the **public** key
     ```
 
 3. Copy your **public** key into this file and save it
+4. In `$HOME/.ssh/config` update to look like this:
+
+    ```
+    Host bc4
+      HostName bc4login1.acrc.bris.ac.uk
+      ForwardX11 yes
+      User <your bc4 username>
+      ForwardAgent yes
+      IdentityFile ~/.ssh/id_ed25519
+    ```
+
 4. Now try opening your remote `example-project` again
 
     ```
