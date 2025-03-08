@@ -229,6 +229,8 @@ echo $PATH
 
 Sometimes we would like to install our own software and have it available on the path without having it installed centrally. A tidy way to do this is to place executable files in a folder called `/.local/bin/` (short for "binaries") in the work directory, and place executables there.
 
+### Installing Quarto
+
 Let's install [Quarto](https://quarto.org), which we'll be using later in the course.
 
 Make a folder for to keep software e.g.
@@ -259,7 +261,7 @@ mkdir -p ~/.local/bin
 ln -s $WORK/opt/quarto-1.6.42/bin/quarto ~/.local/bin/quarto
 ```
 
-Now add this line to your `~/.bashrc`:
+Now add this line to your `~/.bashrc` so that the PATH variable is updated every time you login:
 
 ```
 export PATH="$PATH:~/.local/bin"
