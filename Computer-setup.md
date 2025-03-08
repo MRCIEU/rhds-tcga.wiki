@@ -62,25 +62,25 @@ We're going to be doing the majority of this course on bluecrystal4, so we need 
 
 Once you save it you'll see the `bc4` option listed in the Remotes sidebar. 
 
-#### 3. Open a new VSCode window on bc4
+3. Open a new VSCode window on bc4
 
-Click on the `bc4` option in the Remotes sidebar. It will prompt you for your bc4 password. We now have what looks like a VSCode window, except it's actually browsing the files on the remote bc4 server.
+    Click on the `bc4` option in the Remotes sidebar. It will prompt you for your bc4 password. We now have what looks like a VSCode window, except it's actually browsing the files on the remote bc4 server.
 
-Open a Terminal window (``ctrl + shift + ` ``) and try opening a project folder.
+    Open a Terminal window (``ctrl + shift + ` ``) and try opening a project folder.
 
-```
-mkdir example-project
-touch example-project/file1.txt
-touch example-project/file2.txt
-```
+    ```
+    mkdir example-project
+    touch example-project/file1.txt
+    touch example-project/file2.txt
+    ```
 
-Now open it as a remote project window in VSCode:
+    Now open it as a remote project window in VSCode:
 
-```
-code example-project
-```
+    ```
+    code example-project
+    ```
 
-This should open up a new window. You should be able to see the files `file1.txt` and `file2.txt` in the sidebar. You can open them, edit them, add new files etc.
+    This should open up a new window. You should be able to see the files `file1.txt` and `file2.txt` in the sidebar. You can open them, edit them, add new files etc.
 
 ### SSH keys
 
