@@ -1,4 +1,4 @@
-## Debugging
+## Debugging in VSCode
 
 Debuggers are useful tools - they allow you to step through code to examine how code is running
 
