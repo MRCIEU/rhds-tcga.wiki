@@ -135,6 +135,30 @@ This time you should not be prompted for a password.
 
 ## Storage
 
+There are three main storage areas on bc4
+
+- `${HOME}` - this is your home directory. It has about 20gb of space. It's not backed up. Use it very sparingly! 
+- `${WORK}` - this is your main scratch space. It has a few hundred gb of space. It's not backed up. Do most of your work here
+- `/projects/` - this is the mount location for the RDSF storage. It is backed up. It's quite slow, and only accessible through the login nodes. Avoid doing computation here, treat it as an archival location. You may already have project folders on RDSF that will be available in this directory.
+
+### Symbolic links
+
+You could consider having two main directories in your `${WORK}` directory
+
+```
+mkdir -p $WORK/data
+mkdir -p $WORK/repo
+```
+
+- The `data` directory is where you will store data and results from your projects
+- The `repo` directory is where you will store your code, e.g. projects organised into git repositories.
+
+Every time you login you will by default enter your `$HOME` directory. Let's put some symbolic links here to get more convenient access to the `$WORK/data` and `$WORK/repo` directories
+
+```
+ln -s 
+
+
 ### rsync
 
 
