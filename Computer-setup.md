@@ -48,6 +48,6 @@ This incorrectly calculates factorials. To use the debugger to examine what's go
 
 The problem is that `i = 0` at the beginning, so `result * i` will be 0 also. All subsequent values of `result * i` will be 0.
 
-Fix the function by replacing the `for` loop command to be `for (i in 2:n) {`.
+Fix the function by replacing the `for` loop command to be `for (i in 2:n) {`. Try running the debugger again to see how the values change this time.
 
 
