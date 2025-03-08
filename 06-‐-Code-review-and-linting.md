@@ -20,15 +20,18 @@ In the next session we will learn how to integrate the Github Issues into our wo
 
 
 
-1. Perform code review and raise a relevant issue on the GitHub repository
-2. Create a branch to make changes in response to the code review, ideally creating this branch from the relevant Github Issue page
-3. Make the changes, push the branch to GitHub
-4. Use GitHub to make a Pull request to merge the branch to the `main` branch
-5. Lint your code to ensure consistent readability and styling: 
+1. Create a branch to make changes in response to the code review, ideally creating this branch from the relevant Github Issue page
+2. Make the changes, push the branch to GitHub
+3. Use GitHub to make a Pull request to merge the branch to the `main` branch
+
+
+## Linting
+
+1. Lint your code to ensure consistent readability and styling: 
     - Install the `lintr` package
     - Run `lintr::use_lintr()`. This will create a `.lintr` file in the root directory, which you can add/commit to github.
     - Run `lintr::lint_dir()`. This will show a list of suggested changes.
-6. Automatically update your code to consistent styling
+2. Automatically update your code to consistent styling
     - Create a new branch for these changes
     - Install the `styler` package
     - Run `styler::style_dir("scripts")`
