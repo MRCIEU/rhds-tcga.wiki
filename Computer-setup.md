@@ -38,28 +38,27 @@ We're going to be doing the majority of this course on bluecrystal4, so we need 
 
 ### Login to bluecyrstal4
 
-#### 1. Install the following extensions in VSCode:
+1. Install the following extensions in VSCode:
 
-- "Remote - SSH"
-- "Remote Explorer"
-- "Remote - SSH: Editing configuration files"
+    - "Remote - SSH"
+    - "Remote Explorer"
+    - "Remote - SSH: Editing configuration files"
 
+2. Create an SSH config file
 
-#### 2. Create an SSH config file
+    Open the command palette (`cmd + shift + p`) and select "Remote-SSH: Open SSH Configuration file..."
 
-Open the command palette (`cmd + shift + p`) and select "Remote-SSH: Open SSH Configuration file..."
+    - `/Users/<your local username>/.ssh/config` for Mac
+    - `C:\Users\<your local username\.ssh\config` for Windows
 
-- `/Users/<your local username>/.ssh/config` for Mac
-- `C:\Users\<your local username\.ssh\config` for Windows
+    Now add this to your file:
 
-Now add this to your file:
-
-```
-Host bc4
-  HostName bc4login1.acrc.bris.ac.uk
-  ForwardX11 yes
-  User <your bc4 username>
-```  
+    ```
+    Host bc4
+      HostName bc4login1.acrc.bris.ac.uk
+      ForwardX11 yes
+      User <your bc4 username>
+    ```
 
 Once you save it you'll see the `bc4` option listed in the Remotes sidebar. 
 
