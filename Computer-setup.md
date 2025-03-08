@@ -34,6 +34,7 @@ See https://code.visualstudio.com/docs/terminal/getting-started
 
 ## SSH
 
+We're going to be doing the majority of this course on bluecrystal4, so we need to get comfortable with coding in that environment.
 
 ### Login to bluecyrstal4
 
