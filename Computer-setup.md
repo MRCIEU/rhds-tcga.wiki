@@ -245,6 +245,19 @@ export PATH="$PATH:~/.local/bin"
 
 Now when you type `quarto check` it should give the same output.
 
+## Persistent sessions
+
+Sometimes you just need to keep a terminal session running, and prevent it from being interrupted even if you get disconnected from the SSH session. We're going to use `tmux` as an example of how to do this. To illustrate:
+
+1. Run `tmux` in your remote Terminal window. This will start a new persistent session
+2. Start an R session (type `R`) and run an R command (e.g. `a <- 1:10`).
+3. Now close your VSCode window - oh no we've disconnected from our R session!
+4. Open a new `bc4` session in VSCode
+5. Let's re-attach our persistent session: `tmux a`. You should see that we're back where we left off, that session has continued uninterrupted.
+6. To detach the session and get back to the normal Terminal press `ctrl+b,d` - like press `ctrl+b`, then let go of the `ctrl` and just press the `d`. You should now be outside of the tmux session. 
+7. You can have multiple sessions, and list all of them with `tumx ls`
+8. To end a session just type `exit` when you're inside the session (you'll have to exit R first - `q()`).
+
 
 
 ## R extension
