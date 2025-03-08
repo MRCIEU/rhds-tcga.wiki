@@ -2,10 +2,10 @@ Welcome to the rhds-tcga wiki!
 
 ## Mapping to sessions
 
+For the "Computer environment" and "IDE" sessions we'll use [[Computer setup]]
+
 |Day|Time|Session|Branch|
 |---|----|-------|------|
-|1|10:00| Computer environments: colonizing Mars|[[00-‐-Initial-state]]|
-|1|11:00| Integrated development environments: moving beyond notepad|[[00-‐-Initial-state]]|
 |1|13:00| Version control: recording your failures|[[01-‐-Version-control]]|
 |1|14:00| Project folders: keeping track of your rubbish|[[02-‐-Project-setup]]|
 |1|15:00| Software management: coping with evil minions in the multiverse|[[03-‐-Software-management]]|
