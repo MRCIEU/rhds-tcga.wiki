@@ -48,13 +48,13 @@ We will use the [miniforge](https://github.com/conda-forge/miniforge) distributi
 
 ```
 curl -L -O "https://github.com/conda-forge/miniforge/releases/latest/download/Miniforge3-$(uname)-$(uname -m).sh"
-bash Miniforge3-$(uname)-$(uname -m).sh
+bash Miniforge3-$(uname)-$(uname -m).sh -p ${WORK}/opt/miniforge3
 ```
 
 - Suggest installing it in this location: `/mnt/storage/scratch/<YOUR BC4 USERNAME>/opt/miniforge3`
 - Suggest choosing `no` when it asks if you want conda to be activated on startup
 
-After it's installed, we can write a script to manually activate mamba. e.g. open up a script called ~/.mamba_init
+After it's installed, we can write a script to manually activate mamba. e.g. open up a script called ~/initMamba.sh
 
 ```
 #!/bin/bash
@@ -64,10 +64,10 @@ eval "$(/mnt/storage/scratch/${USER}/opt/miniforge3/bin/conda shell.bash hook)"
 
 ```
 
-Now you should be able to type
+Now you should be able to initialise mamba with
 
 ```
-source ~/.mamba_init
+source ~/initMamba.sh
 ```
 
 You will now see that `(base)` appears at the start of your command prompt, indicating that you are in the base conda environment. Check that mamba works with:
@@ -75,7 +75,6 @@ You will now see that `(base)` appears at the start of your command prompt, indi
 ```
 mamba --version
 ```
-
 
 ### Create conda environment with R and Bioconductor
 
