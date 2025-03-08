@@ -1,5 +1,25 @@
 Goal: https://github.com/MRCIEU/rhds-tcga/tree/t6
 
+## Code review
+
+We shall now pair-up. You will each perform a code review of the other person's `rhds` repository. You may consider the following:
+
+- Does the code run?
+- Does the code do what it is supposed to do?
+- Is the code as efficient as possible?
+- Is the code well documented?
+- Does the code contain sensitive information?
+
+Use Github Issues to raise any points to be fixed / improved / discussed. 
+
+In the next session we will learn how to integrate the Github Issues into our workflow of iteratively improving the project.
+
+## Iterating
+
+
+
+
+
 1. Perform code review and raise a relevant issue on the GitHub repository
 2. Create a branch to make changes in response to the code review, ideally creating this branch from the relevant Github Issue page
 3. Make the changes, push the branch to GitHub
