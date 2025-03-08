@@ -1,10 +1,10 @@
-## Getting started with VSCode
+# Getting started with VSCode
 
-### The text editor
+## The text editor
 
 See https://code.visualstudio.com/docs/editor/codebasics.
 
-#### Multi line editing
+### Multi line editing
 
 Using multi-line editing try converting
 
@@ -22,7 +22,73 @@ to
 /path3/text3.txt
 ```
 
+## The Terminal
 
+See https://code.visualstudio.com/docs/terminal/getting-started
+
+- Try opening multiple terminals
+- Familiarise yourself with the shortcuts to
+    - open a terminal ``ctrl + shift + ` ``
+    - Switch between terminals `cmd + shift + up/down`
+    - Split a terminal
+
+## SSH
+
+
+### Login to bluecyrstal4
+
+#### 1. Install the following extensions in VSCode:
+
+- "Remote - SSH"
+- "Remote Explorer"
+- "Remote - SSH: Editing configuration files"
+
+
+#### 2. Create an SSH config file
+
+Open the command palette 
+
+```
+Host bc4
+  HostName bc4login1.acrc.bris.ac.uk
+  ForwardX11 yes
+  User <your bc4 username>
+```  
+
+Save it as
+
+- `/Users/<your local username>/.ssh/config` for Mac
+- `C:\Users\<your local username\.ssh\config`
+
+
+### SSH keys
+
+We will create an SSH keypair. In VSCode open a Terminal and run
+
+```
+ssh-keygen -t ed25519 -C <your email address>
+```
+
+This creates two files:
+
+- `${HOME}/.ssh/id_ed25519` - this is your **private** key. It's like a password. Don't share it with anybody!
+- `${HOME}/.ssh/id_ed25519.pub` - this is your **public** key. It's like a username. It's safe to put on other servers etc to use to identify yourself.
+
+
+## Storage
+
+### rsync
+
+
+## Bash profile
+
+
+## R extension
+
+
+## Tmux
+
+## Install Quarto
 
 ## Debugging in VSCode
 
