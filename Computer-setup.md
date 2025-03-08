@@ -183,6 +183,34 @@ rsync -avh example-project repo/
 
 ## Bash profile
 
+The `.bash_profile` is a file that is executed as soon as you login or start a bash session. So it's useful to put commands in there that you would routinely use. For example we may wish to have R available whenever we login, so to do this we would find the R module. Open the file:
+
+```
+code ~/.bash_profile
+```
+
+Then add this line:
+
+```
+module add languages/R/4.4.1
+```
+
+Create a new Terminal window and you'll notice that `R` is now available.
+
+## `$PATH`
+
+The `$PATH` variable is where the command line looks for executable files. For example, the reason that the command `R` works now is because the executable is in one of the listed directories in `$PATH`
+
+```
+echo $PATH
+```
+
+Sometimes we would like to install our own software and have it available on the path without having it installed centrally. A tidy way to do this is to place executable files in a folder called `~/bin` (short for "binaries") in the home directory, and place executables there.
+
+Let's install [Quarto](https://quarto.org), which we'll be using later in the course.
+
+ 
+
 
 
 ## R extension
