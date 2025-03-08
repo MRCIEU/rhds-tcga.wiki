@@ -183,10 +183,10 @@ rsync -avh example-project repo/
 
 ## Bash profile
 
-The `.bash_profile` is a file that is executed as soon as you login or start a bash session. So it's useful to put commands in there that you would routinely use. For example we may wish to have R available whenever we login, so to do this we would find the R module. Open the file:
+The `.bash_profile` and `.bashrc` are files that are executed as soon as you login or start a bash session. So it's useful to put commands in there that you would routinely use. For example we may wish to have R available whenever we login, so to do this we would find the R module. Open the file:
 
 ```
-code ~/.bash_profile
+code ~/.bashrc
 ```
 
 Then add this line:
@@ -237,7 +237,7 @@ mkdir -p ~/.local/bin
 ln -s $WORK/opt/quarto-1.6.42/bin/quarto ~/.local/bin/quarto
 ```
 
-Now add this line to your `~/.bash_profile`:
+Now add this line to your `~/.bashrc`:
 
 ```
 export PATH="$PATH:~/.local/bin"
@@ -258,12 +258,37 @@ Sometimes you just need to keep a terminal session running, and prevent it from 
 7. You can have multiple sessions, and list all of them with `tumx ls`
 8. To end a session just type `exit` when you're inside the session (you'll have to exit R first - `q()`).
 
-
-
 ## R extension
 
+Though VSCode is technically a text editor, it starts to behave more like an IDE once you install language-specific extensions. 
 
-## Tmux
+In the `example-project` VSCode remote window, do the following:
+
+1. Install the R extension for VSCode.
+2. Create a file in our `example-project` - e.g. `code example.R`
+3. Create a function in the file, e.g. 
+
+```r
+calculate_factorial <- function(n) {
+  if (n < 0) {
+    stop("Input must be a non-negative integer")
+  }
+  
+  if (n == 0 || n == 1) {
+    return(1)
+  }
+  
+  # Intentional off-by-one error for debugging
+  result <- 1
+  for (i in 1:n-1) {  # This should be 2:n
+    result <- result * i
+  }
+  
+  return(result)
+}
+```
+
+Now if you try using this function e.g. start typing `calculate_factorial(20)`, you'll notice 'intellisense' kicking in, suggesting how to autocomplete your typing.
 
 ## Debugging in VSCode
 
