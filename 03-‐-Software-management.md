@@ -24,17 +24,80 @@ If you ever install additional packages, install them, and then repeat steps 5-7
 
 Conda alternative for installing R and Bioconductor (however, won't manage versioning of packages on github).
 
-1. Create conda environment with R and Bioconductor
+### Installing conda/mamba
+
+Conda and Mamba are *package managers*. We will focus on Mamba because it is a faster implementation than Conda. A package manager is a tool for installing packages. Mamba can be installed via a *distribution*, which is a bundle including the package manager, some core packages, and a pre-configured set of channels from which to obtain new packages.
+
+We will use the [miniforge](https://github.com/conda-forge/miniforge) distribution to install mamba. To install:
 
 ```
-mamba create --name r r-essentials=4.4 r-base=4.4.2
-mamba activate r
+curl -L -O "https://github.com/conda-forge/miniforge/releases/latest/download/Miniforge3-$(uname)-$(uname -m).sh"
+bash Miniforge3-$(uname)-$(uname -m).sh
+```
+
+- Suggest installing it in this location: `/mnt/storage/scratch/<YOUR BC4 USERNAME>/opt/miniforge3`
+- Suggest choosing `no` when it asks if you want conda to be activated on startup
+
+After it's installed, we can write a script to manually activate mamba. e.g. open up a script called ~/.mamba_init
+
+```
+#!/bin/bash
+
+eval "$(/mnt/storage/scratch/${USER}/opt/miniforge3/bin/conda shell.bash hook)" 
+. "/mnt/storage/scratch/${USER}/opt/miniforge3/etc/profile.d/mamba.sh"
+
+```
+
+Now you should be able to type
+
+```
+source ~/.mamba_init
+```
+
+You will now see that `(base)` appears at the start of your command prompt, indicating that you are in the base conda environment. Check that mamba works with:
+
+```
+mamba --version
+```
+
+
+### Create conda environment with R and Bioconductor
+
+```
+mamba create --name rhds r-essentials=4.4 r-base=4.4.2
+mamba activate rhds
 mamba install -c conda-forge r-biocmanager=1.30
 ```
 
-2. Save the conda environment so that it be regenerated
+You can install more packages as you go, it's very fast compared to using `install.packages()` in R because these are all pre-compiled binaries. (e.g. the bioconductor package would take about 1hr to install conventionally)
 
 ```
-mamba env export --from-history > mamba.yml
+mamba install -c conda-forge r-base r-here r-readxl r-ggplot2 r-ggrepel
+mamba install -c bioconda bioconductor-illuminaHumanMethylation450kanno.ilmn12.hg19 
 ```
+
+### Save the conda environment so that it can be regenerated
+
+```
+mamba env export --from-history > mamba_environment.yml
+```
+
+This `mamba_environment.yml` file would now be added to your git repository e.g.
+
+```
+git add mamba_environment.yml
+git commit -m "Added conda environment"
+git push
+```
+
+This means that if someone else wants to recreate the same environment they would run:
+
+```
+git clone <github URL>
+cd rhds
+mamba env create -f mamba_environment.yml
+mamba activate rhds
+```
+
+
 
