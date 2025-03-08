@@ -84,6 +84,8 @@ This should open up a new window. You should be able to see the files `file1.txt
 
 ### SSH keys
 
+#### Generating an SSH keypair
+
 Close your existing VSCode windows. We will now create an SSH keypair to automate authentication for SSH access. 
 
 Open a new VSCode window and open a Terminal and run (Mac)
@@ -98,7 +100,6 @@ ssh-keygen -t ed25519 -C <your email address>
 ssh-keygen.exe -t ed25519 -C <your email address>
 ```
 
-
 This creates two files:
 
 - `~/.ssh/id_ed25519` - this is your **private** key. It's like a password. Don't share it with anybody!
@@ -111,7 +112,25 @@ cat ~/.ssh/id_ed25519
 cat ~/.ssh/id_ed25519.pub
 ```
 
- 
+#### Authenticating login to bc4 with keys
+
+To use these keys to authenticate login to bc4 we need to put the **public** key on bc4 so it knows who we are.
+
+1. Open a remote VSCode session on bc4
+2. In Terminal open the the `authorized_keys` file (note the spelling)
+
+    ```
+    code ~/.ssh/authorized_keys
+    ```
+
+3. Copy your **public** key into this file and save it
+4. Now try opening your remote `example-project` again
+
+    ```
+    code example-project
+    ```
+
+This time you should not be prompted for a password. 
 
 ## Storage
 
