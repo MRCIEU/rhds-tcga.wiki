@@ -110,7 +110,7 @@ protein.names <- make.names(protein.names)
 
 **8. Save the file with the name** `analysis.qmd`
 
-**9. Before rendering, we are going to create a** `_quarto.yml` **file that provides some information on how and where we want our output `.html` file to be created:**
+**9. Before rendering, we are going to create a** `_quarto.yml` **file that provides some information on how and where we want our output** `.html` **file to be created:**
 - Create a new text file in your scripts directory and copy the following code into it, this will make sure our output `analysis.html` file is saved to a `docs` directory outside of our `scripts` directory, and the `.html` is self contained (i.e. contains all the information needed to render without sourcing information from an accompanying `_files` directory) :
 ```
 project:
