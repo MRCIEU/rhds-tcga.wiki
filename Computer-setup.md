@@ -156,13 +156,33 @@ mkdir -p $WORK/repo
 Every time you login you will by default enter your `$HOME` directory. Let's put some symbolic links here to get more convenient access to the `$WORK/data` and `$WORK/repo` directories
 
 ```
-ln -s 
+ln -s $WORK/repo repo
+ln -s $WORK/data data
+```
 
+Now you can navigate to those directories using e.g. `cd repo`.
 
-### rsync
+### Automating backup
 
+`rsync` is a very useful tool for backing up directories that are in scratch space. It will synchronise files across two locations. For illustration let's backup `example-project` to our `repo` directory:
+
+```
+rsync -avh example-project repo/
+```
+
+- `-a` = recursively copy all contents in the directory
+- `-v` = verbose
+- `-h` = print human readable file sizes
+
+Now if we add a new file to `example-project` and rsync again, it will only need to copy across the new changes
+
+```
+touch example-project/newfile.txt
+rsync -avh example-project repo/
+```
 
 ## Bash profile
+
 
 
 ## R extension
