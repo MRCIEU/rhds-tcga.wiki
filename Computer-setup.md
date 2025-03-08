@@ -1,3 +1,29 @@
+## Getting started with VSCode
+
+### The text editor
+
+See https://code.visualstudio.com/docs/editor/codebasics.
+
+#### Multi line editing
+
+Using multi-line editing try converting
+
+```
+text1.txt
+text2.txt
+text3.txt
+```
+
+to 
+
+```
+/path1/text1.txt
+/path2/text2.txt
+/path3/text3.txt
+```
+
+
+
 ## Debugging in VSCode
 
 Debuggers are useful tools - they allow you to step through code to examine how code is running
