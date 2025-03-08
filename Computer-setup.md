@@ -46,7 +46,12 @@ See https://code.visualstudio.com/docs/terminal/getting-started
 
 #### 2. Create an SSH config file
 
-Open the command palette 
+Open the command palette (`cmd + shift + p`) and select "Remote-SSH: Open SSH Configuration file..."
+
+- `/Users/<your local username>/.ssh/config` for Mac
+- `C:\Users\<your local username\.ssh\config` for Windows
+
+Now add this to your file:
 
 ```
 Host bc4
@@ -55,25 +60,58 @@ Host bc4
   User <your bc4 username>
 ```  
 
-Save it as
+Once you save it you'll see the `bc4` option listed in the Remotes sidebar. 
 
-- `/Users/<your local username>/.ssh/config` for Mac
-- `C:\Users\<your local username\.ssh\config`
+#### 3. Open a new VSCode window on bc4
 
+Click on the `bc4` option in the Remotes sidebar. It will prompt you for your bc4 password. We now have what looks like a VSCode window, except it's actually browsing the files on the remote bc4 server.
+
+Open a Terminal window (``ctrl + shift + ` ``) and try opening a project folder.
+
+```
+mkdir example-project
+touch example-project/file1.txt
+touch example-project/file2.txt
+```
+
+Now open it as a remote project window in VSCode:
+
+```
+code example-project
+```
+
+This should open up a new window. You should be able to see the files `file1.txt` and `file2.txt` in the sidebar. You can open them, edit them, add new files etc.
 
 ### SSH keys
 
-We will create an SSH keypair. In VSCode open a Terminal and run
+Close your existing VSCode windows. We will now create an SSH keypair to automate authentication for SSH access. 
+
+Open a new VSCode window and open a Terminal and run (Mac)
 
 ```
 ssh-keygen -t ed25519 -C <your email address>
 ```
 
+(Windows)
+
+```
+ssh-keygen.exe -t ed25519 -C <your email address>
+```
+
+
 This creates two files:
 
-- `${HOME}/.ssh/id_ed25519` - this is your **private** key. It's like a password. Don't share it with anybody!
-- `${HOME}/.ssh/id_ed25519.pub` - this is your **public** key. It's like a username. It's safe to put on other servers etc to use to identify yourself.
+- `~/.ssh/id_ed25519` - this is your **private** key. It's like a password. Don't share it with anybody!
+- `~/.ssh/id_ed25519.pub` - this is your **public** key. It's like a username. It's safe to put on other servers etc to use to identify yourself.
 
+You can see what they look like with
+
+```
+cat ~/.ssh/id_ed25519
+cat ~/.ssh/id_ed25519.pub
+```
+
+ 
 
 ## Storage
 
