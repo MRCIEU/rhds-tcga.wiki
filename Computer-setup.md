@@ -329,7 +329,7 @@ Let's try debugging an R script. First install an R package to allow VSCode to a
 install.packages("vscDebugger", repos = "https://manuelhentschel.r-universe.dev")
 ```
 
-Our `example.R` file has a `calculate_factorial` function which sadly has a bug in it. To use the debugger to examine what's going wrong:
+Our `example.R` file has a `calculate_factorial` function which, *tragically*, has a bug in it. To use the debugger to examine what's going wrong:
 
 1. Place a breakpoint at the line where `for (i in 1:n-1) {` is written. 
 2. Click the Debugger icon and click 'Run and Debug'
