@@ -34,6 +34,7 @@ To install the relevant packages use renv.
 2. Install the relevant packages using `renv::restore()`
 ```
 
+Commit and push your changes to github.
 
 ## Conda approach (fast)
 
