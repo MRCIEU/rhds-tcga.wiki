@@ -205,11 +205,45 @@ The `$PATH` variable is where the command line looks for executable files. For e
 echo $PATH
 ```
 
-Sometimes we would like to install our own software and have it available on the path without having it installed centrally. A tidy way to do this is to place executable files in a folder called `~/bin` (short for "binaries") in the home directory, and place executables there.
+Sometimes we would like to install our own software and have it available on the path without having it installed centrally. A tidy way to do this is to place executable files in a folder called `/.local/bin/` (short for "binaries") in the work directory, and place executables there.
 
 Let's install [Quarto](https://quarto.org), which we'll be using later in the course.
 
- 
+Make a folder for to keep software e.g.
+
+```
+mkdir -p $WORK/opt
+```
+
+Download the binary
+
+```
+wget https://github.com/quarto-dev/quarto-cli/releases/download/v1.6.42/quarto-1.6.42-linux-amd64.tar.gz
+tar -C $WORK/opt -xvzf quarto-1.6.42-linux-amd64.tar.gz
+```
+
+Check that it works:
+
+```
+$WORK/opt/quarto-1.6.42/bin/quarto check
+```
+
+This should give a few `OK`'s to show that it's finding all the dependencies it needs! 
+
+However it would be more convenient if we could just type `quarto` instead of the full path to the binary. So now we're going to make a symbolic link to the binary in `~/.local/bin`, and then add that folder to the `$PATH`
+
+```
+mkdir -p ~/.local/bin
+ln -s $WORK/opt/quarto-1.6.42/bin/quarto ~/.local/bin/quarto
+```
+
+Now add this line to your `~/.bash_profile`:
+
+```
+export PATH="$PATH:~/.local/bin"
+```
+
+Now when you type `quarto check` it should give the same output.
 
 
 
@@ -217,8 +251,6 @@ Let's install [Quarto](https://quarto.org), which we'll be using later in the co
 
 
 ## Tmux
-
-## Install Quarto
 
 ## Debugging in VSCode
 
