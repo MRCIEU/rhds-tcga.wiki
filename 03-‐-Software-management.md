@@ -6,18 +6,33 @@ Goal: https://github.com/MRCIEU/rhds-tcga/tree/t3
 module load languages/R/4.4.1
 ```
 
-2. In R, install the `renv` R package
+2. In R, install the `renv` R package using `install.packages("renv")`
 3. Initialise the `renv` environment using `renv::init(bioconductor="3.20")` 
    (*Here we've optionally specified the most recent bioconductor version in case we later want to install bioconductor packages*)
 4. As instructed, restart R and then install the required packages using `renv::install()` 
    (*This will take about 5 minutes*)
 5. Record these package versions in your lockfile using `renv::snapshot()`
-6. Update `.gitignore` to avoid adding the very large library files
-    (**Warning:** .gitignore currently doesn't list these unwanted library files)
-7. Push all changes to GitHub including new files `renv.lock`, `.Rprofile` and `renv/*` 
+6. Note that it creates `.Rprofile` and `renv.lock` files and a `renv/` directory. The `renv/` directory contains a lot of very large library files, so we don't want to accidentally add these to our github repository. Handily, renv automatically creates a `renv/.gitignore` file, so we should add that to our github repository alonside the other relevant files e.g.
+
+    ```
+    git add renv.lock .Rprofile renv/.gitignore renv/*
+    git commit -m "added renv configuration"
+    git push
+    ```
 
 If you ever install additional packages, install them, and then repeat steps 5-7 above.
 <i>Note that the new packages will need to appear in your code for renv to notice the additions</i>.
+
+Importantly, now update your `README.md` to explain how the environment should be created by others e.g. you could add this to your README.md:
+
+```
+## Setup
+
+To install the relevant packages use renv.
+
+1. Install renv using `install.packages("renv")`
+2. Install the relevant packages using `renv::restore()`
+```
 
 
 ## Conda approach (fast)
