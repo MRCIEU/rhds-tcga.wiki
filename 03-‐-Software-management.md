@@ -54,7 +54,7 @@ bash Miniforge3-$(uname)-$(uname -m).sh -p ${WORK}/opt/miniforge3
 - Suggest installing it in this location: `/mnt/storage/scratch/<YOUR BC4 USERNAME>/opt/miniforge3`
 - Suggest choosing `no` when it asks if you want conda to be activated on startup
 
-After it's installed, we can write a script to manually activate mamba. e.g. open up a script called ~/initMamba.sh
+After it's installed, we can write a script to manually activate mamba. e.g. create a new script `code ~/initMamba.sh` and add the following to it:
 
 ```
 #!/bin/bash
