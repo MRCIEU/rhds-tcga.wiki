@@ -2,6 +2,10 @@ Goal: https://github.com/MRCIEU/rhds-tcga/tree/t3
 
 ## Using `renv` for package management
 
+`renv` is a good solution if all your dependencies for your project are R packages. It can also handle R packages installed directly from GitHub.
+
+### Initial setup
+
 1. Open a bc4 remote VSCode window. It should automatically load R because we added it to our `~/.bashrc` file, however if R is not available run this command or add it to `~/.bashrc`
 
 ```
@@ -22,6 +26,8 @@ module load languages/R/4.4.1
     git push
     ```
 
+### Documenting the use of `renv`
+
 Importantly, now update your `README.md` to explain how the environment should be created by others e.g. you could add this to your README.md:
 
 ```
@@ -34,6 +40,8 @@ To install the relevant packages use renv.
 ```
 
 Commit and push your changes to github.
+
+### Adding more packages over the course of the project
 
 If you ever require additional packages for this project, install them, and then repeat steps 5-7 above to make sure that those requirements are recorded.
 <i>Note that the new packages will need to appear in your code for renv to notice the additions</i>, e.g. by having `library(new_package)` in one of your files.
@@ -117,5 +125,6 @@ mamba env create -f mamba_environment.yml
 mamba activate rhds
 ```
 
+Make sure to include this information in your documentation!
 
 
