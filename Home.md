@@ -6,7 +6,7 @@ The project overview is here: [[Project-overview]]
 
 |Day|Time|Session|Branch|
 |---|----|-------|------|
-|1|10:00| Computer environments: colonising Mars|[[00-‐-Computing-environments]]|
+|1|10:00| Computing environments: colonising Mars|[[00-‐-Computing-environments]]|
 |1|13:00| Version control: recording your failures|[[01-‐-Version-control]]|
 |1|14:00| Project folders: keeping track of your rubbish|[[02-‐-Project-setup]]|
 |1|15:00| Software management: coping with evil minions in the multiverse|[[03-‐-Software-management]]|
