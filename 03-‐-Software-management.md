@@ -1,6 +1,8 @@
 Goal: https://github.com/MRCIEU/rhds-tcga/tree/t3
 
-1. Load the R module
+## Using `renv` for package management
+
+1. Open a bc4 remote VSCode window. It should automatically load R because we added it to our `~/.bashrc` file, however if R is not available run this command or add it to `~/.bashrc`
 
 ```
 module load languages/R/4.4.1
@@ -20,9 +22,6 @@ module load languages/R/4.4.1
     git push
     ```
 
-If you ever install additional packages, install them, and then repeat steps 5-7 above.
-<i>Note that the new packages will need to appear in your code for renv to notice the additions</i>.
-
 Importantly, now update your `README.md` to explain how the environment should be created by others e.g. you could add this to your README.md:
 
 ```
@@ -35,6 +34,10 @@ To install the relevant packages use renv.
 ```
 
 Commit and push your changes to github.
+
+If you ever require additional packages for this project, install them, and then repeat steps 5-7 above to make sure that those requirements are recorded.
+<i>Note that the new packages will need to appear in your code for renv to notice the additions</i>, e.g. by having `library(new_package)` in one of your files.
+
 
 ## Conda approach (fast)
 
