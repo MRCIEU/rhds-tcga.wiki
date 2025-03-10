@@ -141,6 +141,37 @@ git commit -m "added scripts dir"
 
 # Generalise the scripts to use the config paths
 
+Now that we've specified the `data` and `results` directories in `config.env`, we need to update our data download scripts to use this information.
+
+Let's start with the `scripts/download-data.sh`
+
+````
+code download-data.sh
+````
+
+Edit the begining of this file so that it looks as below:
+
+```
+#!/bin/bash
+
+set -e
+
+source config.env
+
+mkdir -p $datadir
+mkdir -p $resultsdir
+```
+
+Here, the `source config.env` is reading in the `config.env` and storing the paths we defined there as environmental variables that are retrievable by using a `$` followed by the variable name e.g. `$datadir`
+
+This becomes a bit clearer on the following lines, starting with `mkdir` where we make the `data` and `results` directorires we'd defined in the `config.env`. 
+
+
+Also, make sure the loop can find the `files.csv` file which is now in the `scripts` directory. That is, the end of the loop should look like below:
+
+```
+} < scripts/files.csv
+```
 
 
 8. Update `scripts/download-data.sh` to retrieve the data directory from `config.env`
