@@ -83,4 +83,5 @@ apptainer run \
 
 ## 4. Regenerate outputs by following these instructions
 
-*Finally, don't forget to push the new file `rhds-tcga-r.def` and `README.md` to GitHub.*
+Once outputs have been regenerated successfully, 
+*don't forget to push the new file `rhds-tcga-r.def` and `README.md` to GitHub.*
