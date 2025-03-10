@@ -1,14 +1,22 @@
-Goal: https://github.com/MRCIEU/rhds-tcga
+Goal: https://github.com/MRCIEU/rhds-tcga/tree/t8
 
-## Running the pipeline *without* containers
+In this session, we will create a snakemake pipeline:
+
+1. to run *without* containers
+
+2. to run *with* containers
+
+## 1. A pipeline *without* containers
 
 ### Create `config.env`
 
 Ensure that you have `config.env` file in the base directory (created in an earlier practical session).
 
-### Ensure mamba activated
+### Ensure that mamba activated
 
 ### Create a mamba environment for the pipeline
+
+We will need Python installed to install and run snakemake.
 
 ```
 mamba create --name "rhds-tcga" python=3.12.8
@@ -47,7 +55,11 @@ renv::restore()
 ### Create a `Snakefile`
 
 Add a `Snakefile` to the base directory of the repository that will
-run all analysis steps.
+run all analysis steps as described in the lecture. 
+
+You may choose to put all the rules in a single Snakefile 
+and split up the rules into seperate files that are 
+included in the Snakefile.
 
 ### Provide instructions for pipeline users
 
@@ -60,7 +72,7 @@ running the pipeline to the `README.md` file.
 snakemake --config CONFIGENV=config.env
 ```
 
-## Running the pipeline *with* containers
+## 2. Running the pipeline *with* containers
 
 Telling snakemake to use containers to execute rules
 can be done in two steps:
@@ -102,7 +114,7 @@ CONFIGENV=config.env
 
 source $CONFIGENV
 
-set -x
+set -x ## print all commands as they are executed
 snakemake --config CONFIGENV=$CONFIGENV "${SNAKEMAKE_ARGS[@]}"
 set +x
 ```
