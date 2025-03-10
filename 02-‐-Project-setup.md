@@ -13,20 +13,19 @@ In this session we will
 
 So far our project has two main scripts, `download-data.sh` and `download-pan-cancer-clinical.r`, each of which functions to download specific remote data resources to a local machine.
 
-## `download-data.sh`
+## Script 1. `download-data.sh`
 
-The `download-data.sh` files downloads publicly available data from The Cancer Genome Atlas (TCGA) project from individuals with head and Neck squamous cell carcinoma (HNSC).
+The `download-data.sh` downloads publicly available data from The Cancer Genome Atlas (TCGA) project from individuals with head and Neck squamous cell carcinoma (HNSC).
 
    Available TCGA data collection on HNSC is well summarized here:
    https://gdac.broadinstitute.org/runs/stddata__2016_01_28/samples_report/HNSC.html
-
 
 Specifically, we're accessing clinical, DNA methyaltion, and protein abundance files selected from a list of available files available on the GDAC website:
 http://gdac.broadinstitute.org/runs/stddata__2016_01_28/data/HNSC/20160128
 
 The files that we'll be downloading have been listed in `files.csv` in this directory.
 
-## `download-pan-cancer-clinical.r`
+## Script 2. `download-pan-cancer-clinical.r`
 
 Additional clinical outcome data for TCGA has been cleaned up as part of the
 PanCancer Atlas project
@@ -143,7 +142,7 @@ git commit -m "added scripts dir"
 
 Now that we've specified the `data` and `results` directories in `config.env`, we need to update our data download scripts to use this information.
 
-## `scripts/download-data.sh`
+## Generalize `scripts/download-data.sh`
 
 Let's start with the `scripts/download-data.sh`
 
@@ -175,7 +174,7 @@ Also, make sure the loop can find the `files.csv` file which is now in the `scri
 } < scripts/files.csv
 ```
 
-## 'scripts/download-pan-cancer-clinical.r`
+## Generalize 'scripts/download-pan-cancer-clinical.r`
 
 Add the following lines to the beginning of 
 `scripts/download-pan-cancer-clincal.r` 
