@@ -45,7 +45,7 @@ This definition file creates an apptainer image with:
 * R v4.4.2 pre-installed (in the original docker image 'rocker/r-ver:4.4.2')
 * your `renv.lock` file mapped to `/pipeline/renv.lock` in the container
 * renv installed along with all R packages in `renv.lock`
-* the 'runscript' option 
+* the 'runscript' option defined to run user-specified commands (see how it is used below)
 
 2. In the same directory as your `renv.lock` file, load apptainer and create the container image 
 
