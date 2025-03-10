@@ -49,7 +49,7 @@ PFI and DFI are available in Supplementary Table 1
 
 To keep the data we download seperate from our scripts, we'll make a dedicated `data` directory. While we're at it, let's also plan to make a seperate `results` directory for any outputs we generate. 
 
-Let's start by identifying these project-specific folders in a `config` template file that will tell users which directories need to be specific in order run the project. We'll refer to this as the `config-template.env` file:
+Let's start by identifying these project-specific folders in a `config` template environment file that will tell users which directories need to be specified to run the project. We'll refer to this as the `config-template.env` file:
 
 ```
 code config-template.env
@@ -71,7 +71,7 @@ git commit -m "added config template"
 
 # Specify local project paths
 
-Now that we have a `config-template.env` file to work from, let's go about defining our environment specific paths in a copy of this file we'll call `config.env`:
+Now that we have a `config-template.env` file to work from, let's go about defining our environment-specific paths in a copy of this file we'll call `config.env`:
 
 ```
 cp config-template.env config.env
@@ -143,6 +143,8 @@ git commit -m "added scripts dir"
 
 Now that we've specified the `data` and `results` directories in `config.env`, we need to update our data download scripts to use this information.
 
+## `scripts/download-data.sh`
+
 Let's start with the `scripts/download-data.sh`
 
 ````
@@ -173,21 +175,67 @@ Also, make sure the loop can find the `files.csv` file which is now in the `scri
 } < scripts/files.csv
 ```
 
+## 'scripts/download-pan-cancer-clinical.r`
 
+Add the following lines to the beginning of 
+`scripts/download-pan-cancer-clincal.r` 
+to retrieve the data directory from `config.env`
 
-# STILL TO IMPLEMENT
+```
+library(here)
+readRenviron(here("config.env"))
+datadir <- Sys.getenv("datadir")
+```
 
-1. Interactive bc4 job
+Edit the remainder of the script to save 
+the downloaded file to the data directory specified by `datadir`
+and to read the file from that directory.
 
-8. Update `scripts/download-pan-cancer-clincal.r` to retrieve the data directory from `config.env`
+# Check data integrity by comparing MD5 checksums
 
-9. Update `scripts/download-data.sh` to check the MD5sums
+Rather than doing this manually, 
+we can automate this step updating `scripts/download-data.sh`. 
 
+Add the following code snippet to the end of `scripts/download-data.sh`. 
+This code runs `md5sum` to calculate the MD5 checksum 
+of each data file in `scripts/files.csv`
+and compares it the downloaded MD5 checksum for that file.
 
-   <mark>Command fails with: scripts/download-data.sh: line 39: example/data/md5sums.txt: No such file or directory</mark>
+```
+# Navigate to the data directory
+workdir=$(pwd)
+cd $datadir
 
-# Perform data download
+# Check md5sums
+{
+    read
+    while IFS=, read -r filename date time size
+    do
+        md5sum -c ${filename}.md5
+    done
+} < $workdir/scripts/files.csv > ${resultsdir}/md5sums.txt
 
-10. Use these scripts to download the data to the data directory
-11. Correct any errors
-12. Push all changes to the GitHub repository
+# Navigate back to the original directory
+cd $workdir
+```
+
+# Download the data 
+
+We are finally ready to download data. 
+Do this by running the following commands 
+from the base directory of the repository. 
+
+```
+bash scripts/download-data.sh
+Rscript scripts/download-pan-cancer-clinical.r
+```
+
+*Once the downloads have fully completed without error, commit all changes.*
+
+```
+git add scripts/download-data.sh
+git add scripts/download-pan-cancer-clinical.r
+git commit -m "modify scripts to use config.env"
+```
+
+*Finally, push all changes to the GitHub repository.*
