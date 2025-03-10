@@ -46,9 +46,20 @@ PFI and DFI are available in Supplementary Table 1
 
 # Define required project paths
 
+To keep the data we download seperate from our scripts, we'll make a dedicated `data` directory. While we're at it, let's also plan to make a seperate `results` directory for any outputs we generate. 
 
-1. Create a `config-template.env` file that will be added to GitHub so that people can see the how to setup the `config.env`
+Let's start by identifying these project-specific folders in a `config` template file that will tell users which directories need to be specific in order run the project. We'll refer to this as the `config-template.env` file:
 
+```
+code config-template.env
+```
+
+Since we know we'll need dedicated directories for data and results, we'll define these here but leave pseudo-paths as placeholders so that users will know that they need to replace these paths when working on their specific local environment:
+
+```
+datadir=/PATH/TO/DATA/DIR
+resultsdir=/PATH/TO/RESULTS/DIR
+```
 
 # Specify local project paths
 
