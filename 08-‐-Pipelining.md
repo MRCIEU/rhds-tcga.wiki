@@ -6,6 +6,8 @@ In this session, we will create a snakemake pipeline:
 
 2. to run *with* containers
 
+3. to run *with* containers and executed *using a script*
+
 ## 1. A pipeline *without* containers
 
 ### Create `config.env`
@@ -72,7 +74,7 @@ running the pipeline to the `README.md` file.
 snakemake --config CONFIGENV=config.env
 ```
 
-## 2. Running the pipeline *with* containers
+## 2. A pipeline *with* containers
 
 Telling snakemake to use containers to execute rules
 can be done in two steps:
@@ -92,7 +94,7 @@ snakemake --config CONFIGENV=config.env \
     --apptainer-args "--cwd /pipeline -B scripts:/pipeline/scripts -B ${DATADIR} -B ${RESULTSDIR} -B ${DOCSDIR}"
 ```
 
-## Running the pipeline *with* containers *using a script*
+## 3. A pipeline *with* containers executed *using a script*
 
 
 Running snakemake could be simplified by moving some of the command-line
