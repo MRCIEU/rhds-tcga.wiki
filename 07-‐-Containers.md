@@ -1,6 +1,13 @@
 Goal: https://github.com/MRCIEU/rhds-tcga/tree/t7
 
-## 1. Define the container image 
+In this session, we will:
+
+1. Define a container image for running scripts
+2. Create the container image according the definition
+3. Provide instructions for running scripts within containers
+4. Regenerate your outputs by following these instructions
+
+## 1. Define a container image 
 
 Create an image definition file `rhds-tcga-r.def` and add it to your respository, e.g.
 
