@@ -1,6 +1,8 @@
 Goal: https://github.com/MRCIEU/rhds-tcga/tree/t7
 
-1. Create an image definition file `rhds-tcga-r.def` and add it to your respository, e.g.
+## 1. Define the container image 
+
+Create an image definition file `rhds-tcga-r.def` and add it to your respository, e.g.
 
 ```
 Bootstrap: docker
@@ -47,7 +49,9 @@ This definition file creates an apptainer image with:
 * renv installed along with all R packages in `renv.lock`
 * the 'runscript' option defined to run user-specified commands (see how it is used below)
 
-2. In the same directory as your `renv.lock` file, load apptainer and create the container image 
+## 2. Create the container image
+
+In the same directory as your `renv.lock` file, load apptainer and create the container image 
 
 ```
 module load apptainer/1.3.6
@@ -57,7 +61,9 @@ apptainer build rhds-tcga-r.sif rhds-tcga-r.def
 If apptainer wasn't already installed, it could have been installed using mamba/conda, e.g. 
 `mamba install conda-forge::apptainer=1.3.6`.
 
-3. Revise `README.md` to include instructions for running the pipeline using the container,
+## 3. Provide instructions for running scripts within containers
+
+Revise `README.md` to include instructions for running scripts using the container,
    e.g. run the following to predict proteins within the container.
 
 ```
@@ -68,6 +74,6 @@ apptainer run \
     Rscript scripts/predict-proteins.r ${RESULTSDIR}
 ```
 
-4. Regenerate your outputs by following these instructions.
+## 4. Regenerate your outputs by following these instructions
 
-5. Don't forget to push the new file `rhds-tcga-r.def` and `README.md` to GitHub.
+*Finally, don't forget to push the new file `rhds-tcga-r.def` and `README.md` to GitHub.*
