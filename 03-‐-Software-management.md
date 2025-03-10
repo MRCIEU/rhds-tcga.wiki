@@ -47,9 +47,11 @@ If you ever require additional packages for this project, install them, and then
 <i>Note that the new packages will need to appear in your code for renv to notice the additions</i>, e.g. by having `library(new_package)` in one of your files.
 
 
-## Conda approach (fast)
+## Conda/Mamba approach (fast)
 
-Conda alternative for installing R and Bioconductor (however, won't manage versioning of packages on github).
+Conda and Mamba are fast alternatives for installing R packages. 
+However, it is important realize that it can only handle packages on CRAN or Bioconductor, 
+packages distributed only on GitHub cannot be managed.
 
 ### Installing conda/mamba
 
