@@ -6,8 +6,7 @@ The project overview is here: [[Project-overview]]
 
 |Day|Time|Session|Branch|Wiki|
 |---|----|-------|------|----|
-|1|10:00| 02/03 Computing environments: colonising Mars|[t0](https://github.com/MRCIEU/rhds-tcga/tree/t0)|
-[[00-‐-Computing-environments]]|
+|1|10:00| 02/03 Computing environments: colonising Mars|[t0](https://github.com/MRCIEU/rhds-tcga/tree/t0)|[[00-‐-Computing-environments]]|
 |1|13:00| 04 Version control: recording your failures|[t1](https://github.com/MRCIEU/rhds-tcga/tree/t1)|[[01-‐-Version-control]]|
 |1|14:00| 05 Project folders: keeping track of your rubbish|[t2](https://github.com/MRCIEU/rhds-tcga/tree/t2)|[[02-‐-Project-setup]]|
 |1|15:00| 06 Software management: coping with evil minions in the multiverse|[t3](https://github.com/MRCIEU/rhds-tcga/tree/t3)|[[03-‐-Software-management]]|
