@@ -5,7 +5,7 @@ In this session, we will:
 1. Define a container image for running scripts
 2. Create the container image according the definition
 3. Provide instructions for running scripts within containers
-4. Regenerate your outputs by following these instructions
+4. Regenerate outputs by following these instructions
 
 ## 1. Define a container image 
 
@@ -81,6 +81,6 @@ apptainer run \
     Rscript scripts/predict-proteins.r ${RESULTSDIR}
 ```
 
-## 4. Regenerate your outputs by following these instructions
+## 4. Regenerate outputs by following these instructions
 
 *Finally, don't forget to push the new file `rhds-tcga-r.def` and `README.md` to GitHub.*
