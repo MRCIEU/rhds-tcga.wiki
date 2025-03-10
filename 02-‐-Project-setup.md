@@ -61,12 +61,59 @@ datadir=/PATH/TO/DATA/DIR
 resultsdir=/PATH/TO/RESULTS/DIR
 ```
 
+Add your saved file to the git repository:
+
+```
+git add config-template.env
+git commit -m "added config template"
+git push
+```
+
 # Specify local project paths
 
-2. Create a `config.env` file by copying `config-template.env`
-3. Add `config.env` to the `.gitignore` file to avoid accidentally adding it to github
-4. Set the paths in the `config.env`
-5. Add instructions in the `README.md` on how to setup the `config.env` file
+Now that we have a `config-template.env` file to work from, let's go about defining our environment specific paths in a copy of this file we'll call `config.env`:
+
+```
+cp config-template.env config.env
+```
+
+So far, we've been working in:
+
+```
+~/repo/rhds
+```
+
+But you can check the directory using the `pwd` command:
+
+```
+pwd
+```
+
+Let's say that we'll make our `data` and `results` directories at the below locations, respectively:
+
+```
+~/repo/rhds/data #data
+~/repo/rhds/results # results
+```
+
+To do so, open `config.env` and replace the placeholder paths with those specific paths:
+
+```
+datadir=~/repo/rhds/data
+resultsdir=~/repo/rhds/results
+```
+
+As `config.env` now has information about our local system that we don't want broadcast on github, add the name of this this file to a new line in your `.gitignore` file.
+
+Commit your changes to the `.gitignore` file
+
+```
+git add .gitignore
+git commit -m "ignore locals"
+git push
+```
+
+Now add instructions in the `README.md` on how to setup the `config.env` file so that you or anyone else wanting to use this repo will know how to set up their system.
 
 # Isolate scripts in dedicated directory
 
