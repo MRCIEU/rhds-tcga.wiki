@@ -6,7 +6,7 @@ This session is split into three parts, the final one optional:
 2. Respond to each Github Issue by creating and then merging a branch
 3. (Optional) Use linting to improve the readability and style of your coding (optional)
 
-## Code review
+## 1. Code review
 
 We shall now pair-up. You will each perform a code review of the other person's `rhds` repository. You may consider the following:
 
