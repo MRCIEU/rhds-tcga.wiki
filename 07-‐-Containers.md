@@ -1,7 +1,73 @@
 Goal: https://github.com/MRCIEU/rhds-tcga/tree/t7
 
-1. Create container, enable all analyses to be run inside the container
-2. Include instructions for performing a completely containerised analysis in `README.md`
-3. Push the new `Dockerfile` and all changes to GitHub
+1. Create an image definition file `rhds-tcga-r.def` and add it to your respository, e.g.
 
-**Note:** `Dockerfile` uses the image `rocker/r-ver:latest`.  For reproducibility, shouldn't we request a specific version number?
+```
+Bootstrap: docker
+From: rocker/r-ver:4.4.2
+
+%files
+    renv.lock /pipeline/renv.lock
+
+%post    
+    # install curl 
+    apt-get update && \
+    apt-get install -y libcurl4-openssl-dev curl
+
+    # install quarto
+    QUARTO_VERSION=1.6.42
+    QUARTO_URL=https://github.com/quarto-dev/quarto-cli/releases/download/v${QUARTO_VERSION}/quarto-${QUARTO_VERSION}-linux-amd64.deb
+    curl -o quarto-linux-amd64.deb -L ${QUARTO_URL} && \
+    DEBIAN_FRONTEND=noninteractive apt-get install -f -y ./quarto-linux-amd64.deb && \
+    rm quarto-linux-amd64.deb
+
+    # install renv
+    cd /pipeline
+    R -e "install.packages('renv', repos = c(CRAN = 'https://cloud.r-project.org'))"
+    export RENV_PATHS_ROOT=${RENV_CACHE:-"renv-cache"}
+    R --quiet -e 'renv::init()'
+    R --quiet -e 'renv::restore()'
+    
+%environment
+    export LC_ALL=C
+
+%runscript
+    echo "Arguments received: $*"
+    cd /pipeline
+	exec "$@"
+    
+%help
+    Runs R scripts in the rhds-tcga analysis.
+```
+
+This definition file creates an apptainer image with:
+
+* R v4.4.2 pre-installed (in the original docker image 'rocker/r-ver:4.4.2')
+* your `renv.lock` file mapped to `/pipeline/renv.lock` in the container
+* renv installed along with all R packages in `renv.lock`
+* the 'runscript' option 
+
+2. In the same directory as your `renv.lock` file, load apptainer and create the container image 
+
+```
+module load apptainer/1.3.6
+apptainer build rhds-tcga-r.sif rhds-tcga-r.def
+```
+
+If apptainer wasn't already installed, it could have been installed using mamba/conda, e.g. 
+`mamba install conda-forge::apptainer=1.3.6`.
+
+3. Revise `README.md` to include instructions for running the pipeline using the container,
+   e.g. run the following to predict proteins within the container.
+
+```
+source config.env
+apptainer run \
+    -B ${DATADIR} -B ${RESULTSDIR} -B ${DOCSDIR} -B scripts:/pipeline/scripts \
+	rhds-tcga-r.sif \
+    Rscript scripts/predict-proteins.r ${RESULTSDIR}
+```
+
+4. Regenerate your outputs by following these instructions.
+
+5. Don't forget to push the new file `rhds-tcga-r.def` and `README.md` to GitHub.
