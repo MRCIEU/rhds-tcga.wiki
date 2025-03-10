@@ -77,7 +77,7 @@ source config.env
 
 snakemake --config CONFIGENV=config.env \
     --use-apptainer \
-	--apptainer-args "--cwd /pipeline -B scripts:/pipeline/scripts -B ${DATADIR} -B ${RESULTSDIR} -B ${DOCSDIR}"
+    --apptainer-args "--cwd /pipeline -B scripts:/pipeline/scripts -B ${DATADIR} -B ${RESULTSDIR} -B ${DOCSDIR}"
 ```
 
 ## Running the pipeline *with* containers *using a script*
