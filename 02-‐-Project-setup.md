@@ -174,7 +174,7 @@ Also, make sure the loop can find the `files.csv` file which is now in the `scri
 } < scripts/files.csv
 ```
 
-## Generalize 'scripts/download-pan-cancer-clinical.r`
+## Generalize `scripts/download-pan-cancer-clinical.r`
 
 Add the following lines to the beginning of 
 `scripts/download-pan-cancer-clincal.r` 
