@@ -80,9 +80,12 @@ snakemake --config CONFIGENV=config.env \
 	--apptainer-args "--cwd /pipeline -B scripts:/pipeline/scripts -B ${DATADIR} -B ${RESULTSDIR} -B ${DOCSDIR}"
 ```
 
-Note that this could be simplified by moving some of the command-line
+## Running the pipeline *with* containers *using a script*
+
+
+Running snakemake could be simplified by moving some of the command-line
 information to `config.env`
-and creating a `run-pipeline.sh` script.
+and creating a `run-pipeline.sh` script, i.e.
 
 1. Add the following to `config.env`.
 
