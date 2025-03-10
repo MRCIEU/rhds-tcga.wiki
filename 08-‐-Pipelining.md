@@ -79,12 +79,13 @@ snakemake --config CONFIGENV=config.env
 Telling snakemake to use containers to execute rules
 can be done in two steps:
 
-1. For each rule to be executed in a container,
-   add a `container:` attribute to the rule
-   along with the name of the `.sif` image file.
+### 1. Specify the container image for each rule
 
-2. Add directory mounting information to the command line
-   when running snakemake:
+For each rule to be executed in a container,
+add a `container:` attribute to the rule
+along with the name of the `.sif` image file.
+
+### 2. Tell snakemake to use apptainer and provide directory mounting info
 
 ```
 source config.env
@@ -96,18 +97,17 @@ snakemake --config CONFIGENV=config.env \
 
 ## 3. A pipeline *with* containers executed *using a script*
 
-
 Running snakemake could be simplified by moving some of the command-line
 information to `config.env`
 and creating a `run-pipeline.sh` script, i.e.
 
-1. Add the following to `config.env`.
+### Add the following to `config.env`.
 
 ```
 SNAKEMAKE_ARGS=(--use-apptainer --apptainer-args "--cwd /pipeline -B scripts:/pipeline/scripts -B ${DATADIR} -B ${RESULTSDIR} -B ${DOCSDIR}")
 ```
 
-2. Create `run-pipeline.sh`
+### Create `run-pipeline.sh`
 
 ```
 #!/bin/bash
@@ -121,7 +121,7 @@ snakemake --config CONFIGENV=$CONFIGENV "${SNAKEMAKE_ARGS[@]}"
 set +x
 ```
 
-3. Run snakemake using `run-pipeline.sh`
+### Run snakemake using `run-pipeline.sh`
 
 ```
 bash run-pipeline.sh 
