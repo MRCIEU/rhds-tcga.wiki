@@ -10,41 +10,9 @@ In this session we will:
 
 Optional: Migrate the `scripts/clean-clinical.r` file to quarto document `scripts/clean-clinical.qmd`
 
-## Using Quarto with VS Code on BC4
-**Working in a VS Code window connected to the BC4 remote server:**
+## Creating a new Quarto `.qmd` file
 
-**1. Install the Quarto VS Code extension:**
-- Navigate to the "Extensions" bar on the left, search for "Quarto" and click install
-
-**2. Install the Quarto command line client with your user space on BC4**\
-We are using the instructions here: <https://docs.posit.co/resources/install-quarto.html> (but without need for `sudo` permissions)
-- Using the terminal, navigate to a local directory you are happy to install software into, e.g. `/user/home/<username>/Software`
-- Run the following (substituting your username):
-```
-export QUARTO_VERSION="1.6.42"
-export SOFTWARE_DIR="/user/home/<username>/Software"
-
-mkdir -p ${SOFTWARE_DIR}/quarto/${QUARTO_VERSION}
-
-curl -o quarto.tar.gz -L \
-    "https://github.com/quarto-dev/quarto-cli/releases/download/v${QUARTO_VERSION}/quarto-${QUARTO_VERSION}-linux-amd64.tar.gz"
-
-tar -zxvf quarto.tar.gz \
-    -C "${SOFTWARE_DIR}/quarto/${QUARTO_VERSION}" \
-    --strip-components=1
-
-rm quarto.tar.gz
-
-# Check the install
-${SOFTWARE_DIR}/quarto/"${QUARTO_VERSION}"/bin/quarto check
-
-# Create symlink to somewhere your PATH can access
-ln -s ${SOFTWARE_DIR}/quarto/${QUARTO_VERSION}/bin/quarto ${SOFTWARE_DIR}/local/bin/quarto
-```
-
-## Creating a new `.qmd` file
-
-**Working from within your git repository on BC4:**
+**Working in a VS Code window from within your git repository on BC4:**
 
 **1. Open** `scripts/analysis.r` **from the file explorer panel on the left**
 
