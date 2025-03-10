@@ -164,7 +164,7 @@ mkdir -p $resultsdir
 
 Here, the `source config.env` is reading in the `config.env` and storing the paths we defined there as environmental variables that are retrievable by using a `$` followed by the variable name e.g. `$datadir`
 
-This becomes a bit clearer on the following lines, starting with `mkdir` where we make the `data` and `results` directorires we'd defined in the `config.env`. 
+This becomes a bit clearer on the following lines, starting with `mkdir` where we make the `data` and `results` directories we'd defined in the `config.env`. 
 
 
 Also, make sure the loop can find the `files.csv` file which is now in the `scripts` directory. That is, the end of the loop should look like below:
@@ -174,11 +174,17 @@ Also, make sure the loop can find the `files.csv` file which is now in the `scri
 ```
 
 
-8. Update `scripts/download-data.sh` to retrieve the data directory from `config.env`
+
+# STILL TO IMPLEMENT
+
+1. Interactive bc4 job
+
+8. Update `scripts/download-pan-cancer-clincal.r` to retrieve the data directory from `config.env`
+
+9. Update `scripts/download-data.sh` to check the MD5sums
+
 
    <mark>Command fails with: scripts/download-data.sh: line 39: example/data/md5sums.txt: No such file or directory</mark>
-
-9. Update `scripts/download-pan-cancer-clincal.r` to retrieve the data directory from `config.env`
 
 # Perform data download
 
