@@ -2,14 +2,53 @@ Goal: https://github.com/MRCIEU/rhds-tcga/tree/t2
 
 In this session we will
 
+* Describe the download task 
 * Define required project paths 
 * Specify local project paths
 * Isolate scripts in dedicated directory
 * Perform data download 
 
+# Describe the download task 
+
+So far our project has two main scripts, `download-data.sh` and `download-pan-cancer-clinical.r`, each of which functions to download specific remote data resources to a local machine.
+
+## `download-data.sh`
+
+The `download-data.sh` files downloads publicly available data from The Cancer Genome Atlas (TCGA) project from individuals with head and Neck squamous cell carcinoma (HNSC).
+
+   Available TCGA data collection on HNSC is well summarized here:
+   https://gdac.broadinstitute.org/runs/stddata__2016_01_28/samples_report/HNSC.html
+
+
+Specifically, we're accessing clinical, DNA methyaltion, and protein abundance files selected from a list of available files available on the GDAC website:
+http://gdac.broadinstitute.org/runs/stddata__2016_01_28/data/HNSC/20160128
+
+The files that we'll be downloading have been listed in `files.csv` in this directory.
+
+## `download-pan-cancer-clinical.r`
+
+Additional clinical outcome data for TCGA has been cleaned up as part of the
+PanCancer Atlas project
+(https://gdc.cancer.gov/about-data/publications/pancanatlas), as described in:
+
+> Liu J, Lichtenberg T, Hoadley KA, et al. An Integrated TCGA Pan-Cancer
+> Clinical Data Resource to Drive High-Quality Survival Outcome
+> Analytics. Cell. 2018;173(2):400-416.e11. doi:10.1016/j.cell.2018.02.052
+
+The study authors caution against using overall survival as an outcome in this dataset
+because the follow-up isn't long enough. They recommend using progression-free interval (PFI) or
+disease-free interval (DFI).
+
+PFI and DFI are available in Supplementary Table 1
+(https://api.gdc.cancer.gov/data/1b5f413e-a8d1-4d10-92eb-7c4ae739ed81).
+
+`download-pan-cancer-clinical.r` downloads Supplementary Table 1.  
+
 # Define required project paths
 
+
 1. Create a `config-template.env` file that will be added to GitHub so that people can see the how to setup the `config.env`
+
 
 # Specify local project paths
 
