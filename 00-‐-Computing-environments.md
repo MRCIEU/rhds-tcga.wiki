@@ -282,6 +282,25 @@ Sometimes you just need to keep a terminal session running, and prevent it from 
 7. You can have multiple sessions, and list all of them with `tumx ls`
 8. To end a session just type `exit` when you're inside the session (you'll have to exit R first - `q()`).
 
+### Interactive worker nodes on bc4
+
+Persistent sessions are particularly useful if you are trying to run an interactive job on the bc4 worker nodes. Let's give this a go e.g.:
+
+Enter a tmux session
+
+```
+tmux
+```
+
+Submit an interactive job
+
+```
+srun --partition=mrcieu,cpu --account=smed001801 --mem=10GB --time=12:00:00 --cpus-per-task=10 --pty bash -i
+```
+
+Now if you disconnect you can always re-attach to the tmux session.
+
+
 ## R extension
 
 Though VSCode is technically a text editor, it starts to behave more like an IDE once you install language-specific extensions. 
