@@ -22,6 +22,10 @@ to
 /path3/text3.txt
 ```
 
+## User settings
+
+VSCode is very customisable. For example, we can tell the editor to soft-wrap long lines: `cmd+shift+p` > `View: Toggle word wrap`. This will change it once for one file. Or we could make this the default: `cmd+shift+p` > `Preferences: Open User Settings`. You can search for "wrap" and change the setting there.
+
 ## The Terminal
 
 See https://code.visualstudio.com/docs/terminal/getting-started
