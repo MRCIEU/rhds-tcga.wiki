@@ -370,4 +370,15 @@ The problem is that `i = 0` at the beginning, so `result * i` will be 0 also. Al
 
 Fix the function by replacing the `for` loop command to be `for (i in 2:n) {`. Try running the debugger again to see how the values change this time.
 
+## A note about AI
+
+One of the primary emerging use cases for large language models is to improve programming. VSCode has features to include LLMs to be able to look at your code directly and try to understand any line of code in the broader context of the repository.
+
+These large language models can be highly effective but they also come with some clear dangers. We are still thinking about how to best incorporate AI into our scientific programming work, but initial thoughts:
+
+1. Use them to help with routine tasks. The safest way to use them is where they are speeding up the output that you would have created anyway.
+2. Don't take any of the code that it proposes without checking it!
+3. Asking it to solve problems that you are unable to solve might work if it's the type of problem that is already routine. But if it's a novel problem, don't expect too much sense from it.
+
+These guidelines are likely to change, as this is a rapidly evolving area!
 
