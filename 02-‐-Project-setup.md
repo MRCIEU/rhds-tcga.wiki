@@ -211,6 +211,8 @@ datadir <- Sys.getenv("datadir")
 > `here("config.env")` returns "`~/repos/rhds/config.env`"
 > and `here("scripts/download-pan-cancer-clincal.r")`
 > returns "`~/repos/rhds/scripts/download-pan-cancer-clincal.r`". 
+> 
+> More information about this package: https://here.r-lib.org/
 
 # Check data integrity by comparing MD5 checksums
 
