@@ -26,7 +26,7 @@ In the next session we will learn how to integrate the Github Issues into our wo
 2. Make the changes, push the branch to GitHub
 3. Use GitHub to make a Pull request to merge the branch to the `main` branch
 
-## (Optional) 3. Use linting to improve the readability and style of your coding (optional)
+## (Optional) 3. Use linting to improve the readability and style of your coding
 
 One important aspect of code review is to ensure readability. There now exist many pre-defined style guides for different programming languages. Linters are pieces of software that detect when your code deviates from the style guide. The `styler` package in R will actually edit your code to make it adhere to the style guide you select.
 
