@@ -12,8 +12,8 @@ The project overview is here: [[Project-overview]]
 |1|15:00| 06 Software management|[t3](https://github.com/MRCIEU/rhds-tcga/tree/t3)|[[03-‐-Software-management]]|
 |2|09:30| 07 Practical|[t4](https://github.com/MRCIEU/rhds-tcga/tree/t4)|[[04-‐-Running-and-refactoring-scripts]]|
 |2|11:30| 08 Dynamic documents|[t5](https://github.com/MRCIEU/rhds-tcga/tree/t5)|[[05-‐-Dynamic-documents]]|
-|2|13:15| 09 Code review|[t6](https://github.com/MRCIEU/rhds-tcga/tree/t6)|[[06-‐-Code-review-and-linting]] step 1|
-|2|14:15| 10 Iteration|[t6](https://github.com/MRCIEU/rhds-tcga/tree/t6)|[[06-‐-Code-review-and-linting]] steps 2+|
+|2|13:15| 09 Code review|[t6](https://github.com/MRCIEU/rhds-tcga/tree/t6)|[[06-‐-Code-review-and-iteration]] step 1|
+|2|14:15| 10 Iteration|[t6](https://github.com/MRCIEU/rhds-tcga/tree/t6)|[[06-‐-Code-review-and-iteration]] steps 2+|
 |3|09:30| 12 Containers|[t7](https://github.com/MRCIEU/rhds-tcga/tree/t7)|[[07-‐-Containers]]|
 |3|10:30| 13 Jupyter notebooks|||
 |3|11:30| 14 Pipelining|[t8](https://github.com/MRCIEU/rhds-tcga/tree/t8)|[[08-‐-Pipelining]]|
