@@ -13,7 +13,7 @@ Create an image definition file `rhds-tcga-r.def` and add it to your respository
 
 ```
 Bootstrap: docker
-From: rocker/r-ver:4.4.2
+From: rocker/r-ver:4.4.1
 
 %files
     renv.lock /pipeline/renv.lock
@@ -51,7 +51,7 @@ From: rocker/r-ver:4.4.2
 
 This definition file creates an apptainer image with:
 
-* R v4.4.2 pre-installed (in the original docker image 'rocker/r-ver:4.4.2')
+* R v4.4.1 pre-installed (in the original docker image 'rocker/r-ver:4.4.1')
 * your `renv.lock` file mapped to `/pipeline/renv.lock` in the container
 * renv installed along with all R packages in `renv.lock`
 * the 'runscript' option defined to run user-specified commands (see how it is used below)
