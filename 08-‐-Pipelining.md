@@ -89,10 +89,10 @@ along with the name of the `.sif` image file.
 
 ```
 source config.env
-
+mkdir -p ${DATADIR} ${RESULTSDIR} ${DOCSDIR}
 snakemake \
     --use-apptainer \
-    --apptainer-args "--cwd /pipeline -B scripts:/pipeline/scripts -B ${DATADIR} -B ${RESULTSDIR} -B ${DOCSDIR}"
+    --apptainer-args "--cwd /pipeline -B scripts:/pipeline/scripts ${DATADIR} ${RESULTSDIR} ${DOCSDIR}"
 ```
 
 ## 3. A pipeline *with* containers executed *using a script*
@@ -104,7 +104,7 @@ and creating a `run-pipeline.sh` script, i.e.
 ### Add the following to `config.env`.
 
 ```
-SNAKEMAKE_ARGS=(--use-apptainer --apptainer-args "--cwd /pipeline -B scripts:/pipeline/scripts -B ${DATADIR} -B ${RESULTSDIR} -B ${DOCSDIR}")
+SNAKEMAKE_ARGS=(--use-apptainer --apptainer-args "--cwd /pipeline -B scripts:/pipeline/scripts ${DATADIR} ${RESULTSDIR} ${DOCSDIR}")
 ```
 
 ### Create `run-pipeline.sh`
@@ -113,6 +113,8 @@ SNAKEMAKE_ARGS=(--use-apptainer --apptainer-args "--cwd /pipeline -B scripts:/pi
 #!/bin/bash
 
 source config.env
+
+mkdir -p ${DATADIR} ${RESULTSDIR} ${DOCSDIR}
 
 set -x ## print all commands as they are executed
 snakemake "${SNAKEMAKE_ARGS[@]}"
