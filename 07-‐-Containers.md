@@ -43,7 +43,7 @@ From: rocker/r-ver:4.4.2
 %runscript
     echo "Arguments received: $*"
     cd /pipeline
-	exec "$@"
+    exec "$@"
     
 %help
     Runs R scripts in the rhds-tcga analysis.
