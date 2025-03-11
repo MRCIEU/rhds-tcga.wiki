@@ -144,7 +144,7 @@ To use these keys to authenticate login to bc4 we need to put the **public** key
 
     ```
     Host bc4
-      HostName bc4login1.acrc.bris.ac.uk
+      HostName bc4login.acrc.bris.ac.uk
       ForwardX11 yes
       User <your bc4 username>
       ForwardAgent yes
@@ -285,6 +285,10 @@ Sometimes you just need to keep a terminal session running, and prevent it from 
 6. To detach the session and get back to the normal Terminal press `ctrl+b,d` - like press `ctrl+b`, then let go of the `ctrl` and just press the `d`. You should now be outside of the tmux session. 
 7. You can have multiple sessions, and list all of them with `tumx ls`
 8. To end a session just type `exit` when you're inside the session (you'll have to exit R first - `q()`).
+
+**IMPORTANT NOTE:** There are four login nodes for bc4. When you login to `bc4login.acrc.bris.ac.uk` you are assigned to a login node at random. Therefore if your tmux session was started on `bc4login1`, and you next login to `bc4login2`, you won't see your tmux session!
+
+Within bc4 you can ssh to different nodes simply, with e.g. `ssh bc4login1`. Or you could modify your local `.ssh/config` file to always login to `bc4login1.acrc.bris.ac.uk` instead of `bc4login.acrc.bris.ac.uk`, by changing the entry in the `HOSTNAME` line.
 
 ### Interactive worker nodes on bc4
 
