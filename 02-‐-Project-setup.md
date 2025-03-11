@@ -190,6 +190,28 @@ Edit the remainder of the script to save
 the downloaded file to the data directory specified by `datadir`
 and to read the file from that directory.
 
+> The use of the 'here' package is not essential. 
+> Those same lines could have been written as follows:
+
+```
+readRenviron("config.env")
+datadir <- Sys.getenv("datadir")
+```
+
+> We have chosen to use 'here' because it simplifies
+> directory handling in a project. 
+> Because we are running our code within a cloned GitHub
+> repository, running `here()` will always return 
+> the base directory of the repository. 
+> Applying the `here` function to a file path 
+> will always complete that directory relative to the 
+> repository base directory, e.g. 
+> if the base directory of your repository is
+> "~/repos/rhds/", then
+> `here("config.env")` returns "~/repos/rhds/config.env"
+> and `here("scripts/download-pan-cancer-clincal.r")`
+> returns "~/repos/rhds/scripts/download-pan-cancer-clincal.r". 
+
 # Check data integrity by comparing MD5 checksums
 
 Rather than doing this manually, 
