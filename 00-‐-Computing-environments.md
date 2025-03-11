@@ -308,6 +308,13 @@ srun --partition=mrcieu,cpu --account=smed001801 --mem=10GB --time=12:00:00 --cp
 
 Now if you disconnect you can always re-attach to the tmux session.
 
+Tip: You may wish to add this command as an alias in your `~/.bashrc` file e.g.
+
+```
+alias interactive_node="srun --partition=mrcieu,cpu --account=smed001801 --mem=10GB --time=12:00:00 --cpus-per-task=10 --pty bash -i"
+```
+
+Now you'll be able to run the command by just running `interactive_node`.
 
 ## R extension
 
