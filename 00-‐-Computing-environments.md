@@ -140,7 +140,7 @@ To use these keys to authenticate login to bc4 we need to put the **public** key
     ```
 
 3. Copy your **public** key into this file and save it
-4. In `$HOME/.ssh/config` update to look like this:
+4. In your **local** config file e.g. `.ssh/config` (as specified in [this](https://github.com/MRCIEU/rhds-tcga/wiki/00-%E2%80%90-Computing-environments#login-to-bluecyrstal4) step) update to look like this:
 
     ```
     Host bc4
