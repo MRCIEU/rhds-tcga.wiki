@@ -79,7 +79,7 @@ mkdir -p ${DATADIR} ${RESULTSDIR} ${DOCSDIR}
 apptainer run \
     -B ${DATADIR} ${RESULTSDIR} ${DOCSDIR} scripts:/pipeline/scripts \
     rhds-tcga-r.sif \
-    Rscript scripts/predict-proteins.r ${RESULTSDIR}
+    Rscript scripts/predict-proteins.r
 ```
 
 ## 4. Regenerate outputs by following these instructions
