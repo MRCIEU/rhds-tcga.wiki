@@ -75,8 +75,9 @@ Revise `README.md` to include instructions for running scripts using the contain
 
 ```
 source config.env
+mkdir -p ${DATADIR} ${RESULTSDIR} ${DOCSDIR}
 apptainer run \
-    -B ${DATADIR} -B ${RESULTSDIR} -B ${DOCSDIR} -B scripts:/pipeline/scripts \
+    -B ${DATADIR} ${RESULTSDIR} ${DOCSDIR} scripts:/pipeline/scripts \
     rhds-tcga-r.sif \
     Rscript scripts/predict-proteins.r ${RESULTSDIR}
 ```
