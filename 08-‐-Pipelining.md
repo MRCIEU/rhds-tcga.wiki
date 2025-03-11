@@ -71,7 +71,7 @@ running the pipeline to the `README.md` file.
 ### Run the pipeline
 
 ```
-snakemake --config CONFIGENV=config.env
+snakemake
 ```
 
 ## 2. A pipeline *with* containers
@@ -90,7 +90,7 @@ along with the name of the `.sif` image file.
 ```
 source config.env
 
-snakemake --config CONFIGENV=config.env \
+snakemake \
     --use-apptainer \
     --apptainer-args "--cwd /pipeline -B scripts:/pipeline/scripts -B ${DATADIR} -B ${RESULTSDIR} -B ${DOCSDIR}"
 ```
@@ -112,12 +112,10 @@ SNAKEMAKE_ARGS=(--use-apptainer --apptainer-args "--cwd /pipeline -B scripts:/pi
 ```
 #!/bin/bash
 
-CONFIGENV=config.env
-
-source $CONFIGENV
+source config.env
 
 set -x ## print all commands as they are executed
-snakemake --config CONFIGENV=$CONFIGENV "${SNAKEMAKE_ARGS[@]}"
+snakemake "${SNAKEMAKE_ARGS[@]}"
 set +x
 ```
 
