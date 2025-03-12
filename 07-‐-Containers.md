@@ -76,7 +76,7 @@ If apptainer wasn't already installed, it could be installed using mamba/conda, 
 > and have made it available for download:
 
 ```
-wget https://zenodo.org/records/15011337/files/rhds-tcga-r.sif?download=1
+wget https://zenodo.org/records/15011337/files/rhds-tcga-r.sif?download=1 -O rhds-tcga-r.sif
 ```
 
 ## 3. Provide instructions for running scripts within containers
