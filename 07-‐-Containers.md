@@ -77,11 +77,12 @@ Revise `README.md` to include instructions for running scripts using the contain
 source config.env
 mkdir -p ${datadir} ${resultsdir} ${docsdir}
 apptainer run \
-    --fakeroot \ 
+    --fakeroot \
+    -B scripts:/pipeline/scripts \
+    -B config.env:/pipeline/config.env \
     -B ${datadir} -B ${resultsdir} -B ${docsdir} \
-    -B scripts:/pipeline/scripts -B config.env:/pipeline/config.env \
     rhds-tcga-r.sif \
-    Rscript scripts/predict-proteins.r
+    quarto render scripts/analysis.qmd
 ```
 
 ## 4. Regenerate outputs by following these instructions
