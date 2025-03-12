@@ -67,8 +67,17 @@ module load apptainer/1.3.6
 apptainer build rhds-tcga-r.sif rhds-tcga-r.def
 ```
 
-If apptainer wasn't already installed, it could have been installed using mamba/conda, e.g. 
+If apptainer wasn't already installed, it could be installed using mamba/conda, e.g. 
 `mamba install conda-forge::apptainer=1.3.6`.
+
+> **Note**: the build may fail on systems with stringent security. 
+> This appears to be the case for bc4 and bluepebble.
+> Consequently, we built the container on another server 
+> and have made it available for download:
+
+```
+wget https://zenodo.org/records/15011337/files/rhds-tcga-r.sif?download=1
+```
 
 ## 3. Provide instructions for running scripts within containers
 
