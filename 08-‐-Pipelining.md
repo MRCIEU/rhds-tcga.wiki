@@ -44,7 +44,7 @@ module load languages/R/4.4.1
 > it could hhave been installed using mamba:
 
 ```
-mamba install conda-forge::r-base=4.4.2
+mamba install conda-forge::r-base=4.4.1
 ```
 
 Start R and install R packages using the
@@ -89,10 +89,10 @@ along with the name of the `.sif` image file.
 
 ```
 source config.env
-mkdir -p ${DATADIR} ${RESULTSDIR} ${DOCSDIR}
+mkdir -p ${datadir} ${resultsdir} ${docsdir}
 snakemake \
     --use-apptainer \
-    --apptainer-args "--cwd /pipeline -B scripts:/pipeline/scripts ${DATADIR} ${RESULTSDIR} ${DOCSDIR}"
+    --apptainer-args "--fakeroot --cwd /pipeline -B scripts:/pipeline/scripts -B ${datadir} -B ${resultdir} -B ${docsdir}"
 ```
 
 ## 3. A pipeline *with* containers executed *using a script*
@@ -104,7 +104,7 @@ and creating a `run-pipeline.sh` script, i.e.
 ### Add the following to `config.env`.
 
 ```
-SNAKEMAKE_ARGS=(--use-apptainer --apptainer-args "--cwd /pipeline -B scripts:/pipeline/scripts ${DATADIR} ${RESULTSDIR} ${DOCSDIR}")
+SNAKEMAKE_ARGS=(--use-apptainer --apptainer-args "--fakeroot --cwd /pipeline -B scripts:/pipeline/scripts -B ${datadir} -B ${resultsdir} -B ${docsdir}")
 ```
 
 ### Create `run-pipeline.sh`
@@ -114,7 +114,7 @@ SNAKEMAKE_ARGS=(--use-apptainer --apptainer-args "--cwd /pipeline -B scripts:/pi
 
 source config.env
 
-mkdir -p ${DATADIR} ${RESULTSDIR} ${DOCSDIR}
+mkdir -p ${datadir} ${resultsdir} ${docsdir}
 
 set -x ## print all commands as they are executed
 snakemake "${SNAKEMAKE_ARGS[@]}"
