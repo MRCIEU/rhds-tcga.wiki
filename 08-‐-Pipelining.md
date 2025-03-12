@@ -85,6 +85,14 @@ For each rule to be executed in a container,
 add a `container:` attribute to the rule
 along with the name of the `.sif` image file.
 
+> If for some reason you no longer have the container image 
+> created in the previous session, 
+> it can be downloaded:
+
+```
+wget https://zenodo.org/records/15011337/files/rhds-tcga-r.sif?download=1
+```
+
 ### 2. Tell snakemake to use apptainer and provide directory mounting info
 
 ```
