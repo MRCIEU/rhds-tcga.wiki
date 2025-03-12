@@ -17,6 +17,7 @@ From: rocker/r-ver:4.4.1
 
 %files
     renv.lock /pipeline/renv.lock
+    config.env /pipeline/config.env
 
 %post    
     # install curl 
@@ -77,7 +78,7 @@ Revise `README.md` to include instructions for running scripts using the contain
 source config.env
 mkdir -p ${DATADIR} ${RESULTSDIR} ${DOCSDIR}
 apptainer run \
-    -B ${DATADIR} ${RESULTSDIR} ${DOCSDIR} scripts:/pipeline/scripts \
+    -B ${DATADIR} -B ${RESULTSDIR} -B ${DOCSDIR} -B scripts:/pipeline/scripts \
     rhds-tcga-r.sif \
     Rscript scripts/predict-proteins.r
 ```
