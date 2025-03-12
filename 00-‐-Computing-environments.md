@@ -42,7 +42,11 @@ It's sometimes convenient to be able to interactively send lines from your scrip
 
 1. Create a new file and choose a language (e.g. `shellscript` so that it interprets bash commands)
 2. Write a simple command such as `ls`
-3. With your cursor on the same line as the command press `alt + shift + enter`. It should open up a Terminal window and execute that command.
+3. With your cursor on the same line as the command `cmd + shift + p` to open the command palette, then run `Terminal: Run selected text in active Terminal`. This should send `ls` to the Terminal and execute it.
+
+We can make this into a keyboard shortcut by doing it again, but this time clicking the 'cog' symbol on the right of the `Terminal: Run selected text in active Terminal` text. It will prompt you to propose a keyboard shortcut for sending text. Choose something like `alt + shift + enter`
+
+Now when you highlight some text in the Editor, and press `alt + shift + enter`, it will run that text to the Terminal.
 
 This will also work if you select part of a line or multiple lines and press the same keyboard shortcut.
 
@@ -127,6 +131,19 @@ You can see what they look like with
 cat ~/.ssh/id_ed25519
 cat ~/.ssh/id_ed25519.pub
 ```
+
+#### Setting up your SSH-agent (Windows)
+
+On Windows you may need to get an ssh-agent to hold your keys, and automatically pass them when an SSH connection comes in. To do this, in the local Terminal windows, run these commands:
+
+```
+Get-Service ssh-agent | Set-Service -StartupType Automatic
+Start-Service ssh-agent
+Get-Service ssh-agent
+ssh-add $env:USERPROFILE\.ssh\id_ed25519
+```
+
+It will ask you for the ssh key passphrase that you just created.
 
 #### Authenticating login to bc4 with keys
 
