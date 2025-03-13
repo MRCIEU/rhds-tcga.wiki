@@ -6,8 +6,16 @@ to simplify things we will focus on running it within containers.
 
 ## Create `config.env`
 
-Ensure that you have `config.env` file in the base directory
-(created in an earlier practical session).
+Ensure that you have `config.env` file in the base directory 
+formatted like this:
+
+```
+datadir="PATH/TO/DATA"
+resultsdir="PATH/TO/RESULTS"
+docsdir="PATH/TO/DOCS"
+
+snakemake_args=(--use-apptainer --apptainer-args "--fakeroot -B ${datadir} -B ${resultsdir} -B ${docsdir} -B $(pwd)")
+```
 
 ## Load modules required for snakemake and apptainer
 
