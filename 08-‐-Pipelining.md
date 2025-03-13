@@ -9,15 +9,20 @@ to simplify things we will focus on running it within containers.
 Ensure that you have `config.env` file in the base directory
 (created in an earlier practical session).
 
-## Ensure that mamba activated
+## Load modules required for snakemake and apptainer
 
-## Create a mamba environment for the pipeline
+```
+module load languages/python/3.12.3
+module load apptainer/1.3.6
+```
 
-We will need Python installed to install and run snakemake.
+If they hadn't been available, they could have been installed
+using conda/mamba:
 
 ```
 mamba create --name "rhds-tcga" python=3.12.8
 mamba activate rhds-tcga
+mamba install conda-forge::apptainer=1.3.6
 ```
 
 ## Install snakemake and dotenv
@@ -36,16 +41,25 @@ You may choose to put all the rules in a single Snakefile
 and split up the rules into seperate files that are 
 included in the Snakefile.
 
-## Provide instructions for pipeline users
-
-Add instructions for installing and
-running the pipeline to the `README.md` file.
-
 ## Specify the container image for each rule
 
 For each rule to be executed in a container,
 add a `container:` attribute to the rule
 along with the name of the `.sif` image file.
+
+You can use the same image file as in the previous session on containers.
+
+Alternatively, it can be recreated:
+
+```
+apptainer build rhds-tcga-r.sif rhds-tcga-r.def
+```
+
+Alternatively, it can also be downloaded:
+
+```
+wget https://zenodo.org/records/15017363/files/rhds-tcga-r.sif?download=1 -O rhds-tcga-r.sif
+```
 
 ## Run snakemake with apptainer
 
@@ -79,7 +93,7 @@ source config.env
 mkdir -p ${datadir} ${resultsdir} ${docsdir}
 
 set -x ## print all commands as they are executed
-snakemake "${SNAKEMAKE_ARGS[@]}"
+snakemake "${snakemake_args[@]}"
 set +x
 ```
 
@@ -88,3 +102,8 @@ set +x
 ```
 bash run-pipeline.sh 
 ```
+
+## Provide instructions for pipeline users
+
+Add instructions for installing and
+running the pipeline to the `readme.md` file.
