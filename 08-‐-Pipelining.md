@@ -13,8 +13,6 @@ formatted like this:
 datadir="PATH/TO/DATA"
 resultsdir="PATH/TO/RESULTS"
 docsdir="PATH/TO/DOCS"
-
-snakemake_args=(--use-apptainer --apptainer-args "--fakeroot -B ${datadir} -B ${resultsdir} -B ${docsdir} -B $(pwd)")
 ```
 
 ## Load modules required for snakemake and apptainer
@@ -88,7 +86,7 @@ and creating a `run-pipeline.sh` script, i.e.
 Add the following to `config.env`.
 
 ```
-SNAKEMAKE_ARGS=(--use-apptainer --apptainer-args "--fakeroot -B ${datadir} -B ${resultsdir} -B ${docsdir} -B $(pwd)")
+snakemake_args=(--use-apptainer --apptainer-args "--fakeroot -B ${datadir} -B ${resultsdir} -B ${docsdir} -B $(pwd)")
 ```
 
 ## Create `run-pipeline.sh`
