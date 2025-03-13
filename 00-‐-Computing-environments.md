@@ -145,6 +145,8 @@ ssh-add $env:USERPROFILE\.ssh\id_ed25519
 
 It will ask you for the ssh key passphrase that you just created.
 
+**NOTE:** If this is giving you an error, try closing all VSCode windows and then opening VSCode as an Admin.
+
 #### Authenticating login to bc4 with keys
 
 To use these keys to authenticate login to bc4 we need to put the **public** key on bc4 so it knows who we are.
