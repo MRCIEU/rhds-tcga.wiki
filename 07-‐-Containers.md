@@ -15,9 +15,6 @@ Create an image definition file `rhds-tcga-r.def` and add it to your respository
 Bootstrap: docker
 From: rocker/r-ver:4.4.1
 
-%files
-    renv.lock /pipeline/renv.lock
-
 %post    
     # install curl 
     apt-get update && \
@@ -27,24 +24,23 @@ From: rocker/r-ver:4.4.1
     QUARTO_VERSION=1.6.42
     QUARTO_URL=https://github.com/quarto-dev/quarto-cli/releases/download/v${QUARTO_VERSION}/quarto-${QUARTO_VERSION}-linux-amd64.deb
     curl -o quarto-linux-amd64.deb -L ${QUARTO_URL} && \
-    DEBIAN_FRONTEND=noninteractive apt-get install -f -y ./quarto-linux-amd64.deb && \
-    rm quarto-linux-amd64.deb
+        DEBIAN_FRONTEND=noninteractive apt-get install -f -y ./quarto-linux-amd64.deb && \
+        rm quarto-linux-amd64.deb
 
-    # install renv
-    cd /pipeline
-    R -e "install.packages('renv', repos = c(CRAN = 'https://cloud.r-project.org'))"
-    export RENV_PATHS_ROOT=${RENV_CACHE:-"renv-cache"}
-    R --quiet -e 'renv::init()'
-    R --quiet -e 'renv::restore()'
+    # install R packages
+    R -e "options(warn=2); install.packages('data.table')"
+    R -e "options(warn=2); install.packages('ggplot2')"
+    R -e "options(warn=2); install.packages('ggrepel')"
+    R -e "options(warn=2); install.packages('readxl')"
+    R -e "options(warn=2); install.packages('remotes')"
+    R -e "options(warn=2); install.packages('quarto')"
+    R -e "options(warn=2); remotes::install_github('perishky/meffonym')"
 
-    touch /pipeline/.here ## for the here R package
-    
 %environment
     export LC_ALL=C
 
 %runscript
     echo "Arguments received: $*"
-    cd /pipeline
     exec "$@"
     
 %help
@@ -54,13 +50,9 @@ From: rocker/r-ver:4.4.1
 This definition file creates an apptainer image with:
 
 * R v4.4.1 pre-installed (in the original docker image 'rocker/r-ver:4.4.1')
-* your `renv.lock` file mapped to `/pipeline/renv.lock` in the container
-* renv installed along with all R packages in `renv.lock`
 * the 'runscript' option defined to run user-specified commands (see how it is used below)
 
 ## 2. Create the container image
-
-In the same directory as your `renv.lock` file, load apptainer and create the container image 
 
 ```
 module load apptainer/1.3.6
@@ -89,8 +81,7 @@ source config.env
 mkdir -p ${datadir} ${resultsdir} ${docsdir}
 apptainer run \
     --fakeroot \
-    -B scripts:/pipeline/scripts \
-    -B config.env:/pipeline/config.env \
+	-B $(pwd) \
     -B ${datadir} -B ${resultsdir} -B ${docsdir} \
     rhds-tcga-r.sif \
     quarto render scripts/analysis.qmd
@@ -103,5 +94,5 @@ apptainer run \
 
 ## 4. Regenerate outputs by following these instructions
 
-Once outputs have been regenerated successfully, 
-*don't forget to push the new file `rhds-tcga-r.def` and `README.md` to GitHub.*
+Once outputs have been regenerated successfully, *don't forget to push
+the new file `rhds-tcga-r.def` and `README.md` to GitHub.*
