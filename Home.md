@@ -15,6 +15,6 @@ The project overview is here: [[Project-overview]]
 |2|13:15| 09 Code review|[t6](https://github.com/MRCIEU/rhds-tcga/tree/t6)|[[06-‐-Code-review-and-iteration]] step 1|
 |2|14:15| 10 Iteration|[t6](https://github.com/MRCIEU/rhds-tcga/tree/t6)|[[06-‐-Code-review-and-iteration]] steps 2+|
 |3|09:30| 12 Containers|[t7](https://github.com/MRCIEU/rhds-tcga/tree/t7)|[[07-‐-Containers]]|
-|3|10:30| 13 Jupyter notebooks|||
+|3|10:30| 13 Jupyter notebooks||[[05.5---Dynamic-documents-with-Jupyter-notebook]]|
 |3|11:30| 14 Pipelining|[t8](https://github.com/MRCIEU/rhds-tcga/tree/t8)|[[08-‐-Pipelining]]|
 
