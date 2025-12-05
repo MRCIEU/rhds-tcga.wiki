@@ -13,7 +13,7 @@ curl -sL https://gist.githubusercontent.com/explodecomputer/aac46b07170a10a4559c
 
 This script does the following:
 
-1. Create the data directories in the $WORK directory
+1. Create the data directories in the `$WORK/rhds/data` directory
 2. Download the data (it will overwrite the existing raw downloaded data)
 3. Create a new code directory at `~/rhds_template` (it will replace this directory if it exists)
 4. Download the code and renv.lock files
