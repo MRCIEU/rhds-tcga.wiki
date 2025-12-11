@@ -7,7 +7,7 @@ In this session we will
 * Refactor the raw script into seperate scripts
 * Document our updates
 
-# Get a new raw script for analyzing our data
+## Get a new raw script for analyzing our data
 
 Like you did in the `01-‐-Version-control` session, we'll again be downloading a script from the blackboard site and adding it to our project.
 
