@@ -28,7 +28,7 @@ cd scripts
 cp ~/run-analysis.r .
 ```
 
-# Begin working: integrate the new code into our existing workflow
+## Begin working: integrate the new code into our existing workflow
 
 Now is the time to start putting several of the tools you've been learning into practice for yourself.
 
@@ -42,7 +42,7 @@ To help you direct your efforts, we'll give you a rough itemized to do list:
 
 3. One package that will be required is a GitHub package called 'meffonym'. Add this package (using `renv::install("perishky/meffonym")`) as it doesn't get installed automatically, then run `renv::snapshot()` to add it to the lock file
 
-# The grind: refactor the raw script into separate scripts
+## The grind: refactor the raw script into separate scripts
 
 4. Have a look through the `run-analysis.r` script and try to get an impression of the separate tasks it's preforming. Are there sections of the script performing distinct operations that might be better implemented in separate scripts? Have a go at refactoring this initial single script by splitting it into multiple scripts, where each dedicated to a single sensible task. 
 
@@ -50,7 +50,7 @@ To help you direct your efforts, we'll give you a rough itemized to do list:
 
 6. But does it work?? (Cross your fingers and toes) and verify that the separate scripts reproduce the analyses correctly
 
-# Document our updates
+## Document our updates
 
 7. Describe the scripts in `README.md` and explain how to reproduce the analyses 
 8. Push all changes to GitHub
