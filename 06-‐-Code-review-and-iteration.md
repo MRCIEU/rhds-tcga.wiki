@@ -31,20 +31,3 @@ This would make sense if the repository had multiple contributors.
 In this case, the pull request would be evaluated by 
 one or more of these contributors and either approved and accepted or further iterated.
 
-## (Optional) 3. Use linting to improve the readability and style of your coding
-
-One important aspect of code review is to ensure readability. There now exist many pre-defined style guides for different programming languages. Linters are pieces of software that detect when your code deviates from the style guide. The `styler` package in R will actually edit your code to make it adhere to the style guide you select.
-
-Create a branch called `linting`, run `styler` on the code below, check that it hasn't caused any issues, and then commit the changes and make a pull request to merge it into the main branch.
-
-1. Lint your code to ensure consistent readability and styling: 
-    - Install the `lintr` package
-    - Run `lintr::use_lintr()`. This will create a `.lintr` file in the root directory, which you can add/commit to github.
-    - Run `lintr::lint_dir()`. This will show a list of suggested changes.
-2. Automatically update your code to consistent styling
-    - Create a new branch for these changes
-    - Install the `styler` package
-    - Run `styler::style_dir("scripts")`
-    - Run `styler::style_dir("docs")`
-    - Check the changes to the files and commit them in the new branch. Push the branch to Github
-    - In Github make a Pull request to merge the branch to the `main` branch.
