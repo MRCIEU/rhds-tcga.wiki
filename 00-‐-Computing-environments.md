@@ -52,9 +52,9 @@ This will also work if you select part of a line or multiple lines and press the
 
 ## SSH
 
-We're going to be doing the majority of this course on bluecrystal4, so we need to get comfortable with coding in that environment.
+We're going to be doing the majority of this course on a remote server which we'll call `rhds-server` going forwards, so we need to get comfortable with coding in that environment.
 
-### Login to bluecyrstal4
+### Login to rhds-server
 
 1. Install the following extensions in VSCode:
 
@@ -72,17 +72,19 @@ We're going to be doing the majority of this course on bluecrystal4, so we need 
     Now add this to your file:
 
     ```
-    Host bc4
-      HostName bc4login1.acrc.bris.ac.uk
+    Host rhds-server
+      HostName <server hostname>
       ForwardX11 yes
-      User <your bc4 username>
+      User <your username>
     ```
 
-    Once you save it you'll see the `bc4` option listed in the Remotes sidebar. 
+    Your username will be something like `userX`, and the hostname will look something like `ec2-3-95-153-33.compute-1.amazonaws.com`.
 
-3. Open a new VSCode window on bc4
+    Once you save it you'll see the `rhds-server` option listed in the Remotes sidebar. 
 
-    Click on the `bc4` option in the Remotes sidebar. It will prompt you for your bc4 password. We now have what looks like a VSCode window, except it's actually browsing the files on the remote bc4 server.
+3. Open a new VSCode window on `rhds-server`
+
+    Click on the `rhds-server` option in the Remotes sidebar. It will prompt you for your `rhds-server` password. We now have what looks like a VSCode window, except it's actually browsing the files on the remote `rhds-server`.
 
     Open a Terminal window (``ctrl + shift + ` ``) and try opening a project folder.
 
@@ -147,11 +149,11 @@ It will ask you for the ssh key passphrase that you just created.
 
 **NOTE:** If this is giving you an error, try closing all VSCode windows and then opening VSCode as an Admin.
 
-#### Authenticating login to bc4 with keys
+#### Authenticating login to `rhds-server` with keys
 
-To use these keys to authenticate login to bc4 we need to put the **public** key on bc4 so it knows who we are.
+To use these keys to authenticate login to `rhds-server` we need to put the **public** key on `rhds-server` so it knows who we are.
 
-1. Open a remote VSCode session on bc4
+1. Open a remote VSCode session on `rhds-server`
 2. In Terminal open the the `authorized_keys` file (note the spelling)
 
     ```
@@ -159,13 +161,13 @@ To use these keys to authenticate login to bc4 we need to put the **public** key
     ```
 
 3. Copy your **public** key into this file and save it
-4. In your **local** config file e.g. `.ssh/config` (as specified in [this](https://github.com/MRCIEU/rhds-tcga/wiki/00-%E2%80%90-Computing-environments#login-to-bluecyrstal4) step) update to look like this:
+4. In your **local** config file e.g. `.ssh/config` (as specified in [this](https://github.com/MRCIEU/rhds-tcga/wiki/00-%E2%80%90-Computing-environments#login-to-rhds-server) step) update to add the two lines to look like this:
 
     ```
-    Host bc4
-      HostName bc4login.acrc.bris.ac.uk
+    Host rhds-server
+      HostName <hostname>
       ForwardX11 yes
-      User <your bc4 username>
+      User <your username>
       ForwardAgent yes
       IdentityFile ~/.ssh/id_ed25519
     ```
@@ -180,32 +182,25 @@ This time you might be prompted for a password for the ssh key, but you only nee
 
 ## Storage
 
-There are three main storage areas on bc4
+There are two main storage areas on `rhds-server
 
-- `${HOME}` - this is your home directory. It has about 20gb of space. It's not backed up. Use it very sparingly! 
-- `${WORK}` - this is your main scratch space. It has a few hundred gb of space. It's not backed up. Do most of your work here
-- `/projects/` - this is the mount location for the RDSF storage. It is backed up. It's quite slow, and only accessible through the login nodes. Avoid doing computation here, treat it as an archival location. You may already have project folders on RDSF that will be available in this directory.
+- `${HOME}` - this is your home directory. It is not backed up. You'll do your work here. It's full path is `user/<username>`
+- `/data/<username>` - this is an S3 bucket which you can use as a backup location for data / results
+- `/data/shared` - this is a shared space with read-only data that can be used by everyone
 
 ### Symbolic links
 
-You could consider having two main directories in your `${WORK}` directory
+You could consider having two main directories in your `${HOME}` directory
 
 ```
-mkdir -p $WORK/data
-mkdir -p $WORK/repo
+mkdir -p $HOME/data
+mkdir -p $HOME/repo
 ```
 
 - The `data` directory is where you will store data and results from your projects
 - The `repo` directory is where you will store your code, e.g. projects organised into git repositories.
 
-Every time you login you will by default enter your `$HOME` directory. Let's put some symbolic links here to get more convenient access to the `$WORK/data` and `$WORK/repo` directories
-
-```
-ln -s $WORK/repo repo
-ln -s $WORK/data data
-```
-
-Now you can navigate to those directories using e.g. `cd repo`.
+Every time you login you will by default enter your `$HOME` directory. 
 
 ### Automating backup
 
@@ -252,45 +247,6 @@ echo $PATH
 
 Sometimes we would like to install our own software and have it available on the path without having it installed centrally. A tidy way to do this is to place executable files in a folder called `/.local/bin/` (short for "binaries") in the work directory, and place executables there.
 
-### Installing Quarto
-
-Let's install [Quarto](https://quarto.org), which we'll be using later in the course.
-
-Make a folder for to keep software e.g.
-
-```
-mkdir -p $WORK/opt
-```
-
-Download the binary
-
-```
-wget https://github.com/quarto-dev/quarto-cli/releases/download/v1.6.42/quarto-1.6.42-linux-amd64.tar.gz
-tar -C $WORK/opt -xvzf quarto-1.6.42-linux-amd64.tar.gz
-```
-
-Check that it works:
-
-```
-$WORK/opt/quarto-1.6.42/bin/quarto check
-```
-
-This should give a few `OK`'s to show that it's finding all the dependencies it needs! 
-
-However it would be more convenient if we could just type `quarto` instead of the full path to the binary. So now we're going to make a symbolic link to the binary in `~/.local/bin`, and then add that folder to the `$PATH`
-
-```
-mkdir -p ~/.local/bin
-ln -s $WORK/opt/quarto-1.6.42/bin/quarto ~/.local/bin/quarto
-```
-
-Now add this line to your `~/.bashrc` so that the PATH variable is updated every time you login:
-
-```
-export PATH="$PATH:~/.local/bin"
-```
-
-Now when you type `quarto check` it should give the same output.
 
 ## Persistent sessions
 
@@ -299,7 +255,7 @@ Sometimes you just need to keep a terminal session running, and prevent it from 
 1. Run `tmux` in your remote Terminal window. This will start a new persistent session
 2. Start an R session (type `R`) and run an R command (e.g. `a <- 1:10`).
 3. Now close your VSCode window - oh no we've disconnected from our R session!
-4. Open a new `bc4` session in VSCode
+4. Open a new `rhds-server` session in VSCode
 5. Let's re-attach our persistent session: `tmux a`. You should see that we're back where we left off, that session has continued uninterrupted.
 6. To detach the session and get back to the normal Terminal press `ctrl+b,d` - like press `ctrl+b`, then let go of the `ctrl` and just press the `d`. You should now be outside of the tmux session. 
 7. You can have multiple sessions, and list all of them with `tumx ls`
