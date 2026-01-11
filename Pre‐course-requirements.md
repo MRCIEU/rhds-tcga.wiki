@@ -91,9 +91,43 @@ Verify that your key has been added with:
 ssh-add -L
 ```
 
-It should display a long string - this is actually your **public key**. We are now going to add this to our Github account.
+It should display a long string - this is actually your **public key**. We are now going to add this to our Github account. Note that your public key will look a bit like this:
+
+```
+ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILDvCT12wgJX+ASvqTyq/Nv5GzzIK9yOHOb0M7gSRaje username@machine
+```
 
 1. Go to https://github.com and login
-2. Click on your user profile in the top right and then `Settings`
+2. Click on your user profile in the top right and then `Settings -> SSH and GPG keys`
+3. Click `New SSH key`
+4. Give it a name, and then in the larger text box area paste in your public key, then click `Add SSH key`.
 
+Now, we can test if your SSH keys are working. Back to your Terminal, run:
+
+```
+ssh -T git@github.com
+```
+
+It may ask you to allow the ssh connection, type `y` for yes. Then it should say:
+
+```
+Hi <github username>! You've successfully authenticated, but GitHub does not provide shell access.
+```
+
+## 5. Send verification that you've done this
+
+Finally, we need you to demonstrate that you've got this working by running the following:
+
+```
+curl -O https://gist.githubusercontent.com/explodecomputer/6b328c125ed8129e44de1568cad26349/raw/3432015b2accb9adbcca69b7c9589dc644142b7a/rhds-check.sh
+bash rhds-check.sh
+```
+
+It will ask you for your full name and then send us some basic information including
+
+- Your name
+- Github account
+- Operating system
+
+This information will only be used by course organisers to help us check that participants are setup correctly for the course, will not be shared, and will be deleted after the course.
 
