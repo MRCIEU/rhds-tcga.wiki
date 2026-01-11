@@ -119,7 +119,7 @@ Hi <github username>! You've successfully authenticated, but GitHub does not pro
 Finally, we need you to demonstrate that you've got this working by running the following:
 
 ```
-curl -O https://gist.githubusercontent.com/explodecomputer/6b328c125ed8129e44de1568cad26349/raw/3432015b2accb9adbcca69b7c9589dc644142b7a/rhds-check.sh
+curl -O https://gist.githubusercontent.com/explodecomputer/6b328c125ed8129e44de1568cad26349/raw/ee40ac3c17a585c41970db5bbf1dd56bd3012911/rhds-check.sh
 bash rhds-check.sh
 ```
 
@@ -128,6 +128,8 @@ It will ask you for your full name and then send us some basic information inclu
 - Your name
 - Github account
 - Operating system
+
+**Please make sure that the script runs and completes successfully**
 
 This information will only be used by course organisers to help us check that participants are setup correctly for the course, will not be shared, and will be deleted after the course.
 
