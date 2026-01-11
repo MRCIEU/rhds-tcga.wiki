@@ -107,7 +107,7 @@ mamba install -c bioconda bioconductor-illuminaHumanMethylation450kanno.ilmn12.h
 ### Save the conda environment so that it can be regenerated
 
 ```
-mamba env export --from-history > mamba_environment.yml
+mamba env export --from-history | grep -v "^prefix:" > environment.yml
 ```
 
 This `mamba_environment.yml` file would now be added to your git repository e.g.
