@@ -188,20 +188,6 @@ There are two main storage areas on `rhds-server
 - `/data/<username>` - this is an S3 bucket which you can use as a backup location for data / results
 - `/data/shared` - this is a shared space with read-only data that can be used by everyone
 
-### Symbolic links
-
-You could consider having two main directories in your `${HOME}` directory
-
-```
-mkdir -p $HOME/data
-mkdir -p $HOME/repo
-```
-
-- The `data` directory is where you will store data and results from your projects
-- The `repo` directory is where you will store your code, e.g. projects organised into git repositories.
-
-Every time you login you will by default enter your `$HOME` directory. 
-
 ### Automating backup
 
 `rsync` is a very useful tool for backing up directories that are in scratch space. It will synchronise files across two locations. For illustration let's backup `example-project` to our `repo` directory:
@@ -223,20 +209,7 @@ rsync -avh example-project repo/
 
 ## Bash profile
 
-The `.bash_profile` and `.bashrc` are files that are executed as soon as you login or start a bash session. So it's useful to put commands in there that you would routinely use. For example we may wish to have R available whenever we login, so to do this we would find the R module. Open the file:
-
-```
-code ~/.bashrc
-```
-
-Then add this line:
-
-```
-module add languages/R/4.4.1
-```
-
-Create a new Terminal window and you'll notice that `R` is now available.
-
+The `~/.bash_profile` and `~/.bashrc` are files that are executed as soon as you login or start a bash session. So it's useful to put commands in there that you would routinely use. For example we may wish to have R available whenever we login, so to do this we would find the R module. 
 ## `$PATH`
 
 The `$PATH` variable is where the command line looks for executable files. For example, the reason that the command `R` works now is because the executable is in one of the listed directories in `$PATH`
@@ -261,13 +234,9 @@ Sometimes you just need to keep a terminal session running, and prevent it from 
 7. You can have multiple sessions, and list all of them with `tumx ls`
 8. To end a session just type `exit` when you're inside the session (you'll have to exit R first - `q()`).
 
-**IMPORTANT NOTE:** There are four login nodes for bc4. When you login to `bc4login.acrc.bris.ac.uk` you are assigned to a login node at random. Therefore if your tmux session was started on `bc4login1`, and you next login to `bc4login2`, you won't see your tmux session!
+### Interactive worker nodes on HPC
 
-Within bc4 you can ssh to different nodes simply, with e.g. `ssh bc4login1`. Or you could modify your local `.ssh/config` file to always login to `bc4login1.acrc.bris.ac.uk` instead of `bc4login.acrc.bris.ac.uk`, by changing the entry in the `HOSTNAME` line.
-
-### Interactive worker nodes on bc4
-
-Persistent sessions are particularly useful if you are trying to run an interactive job on the bc4 worker nodes. Let's give this a go e.g.:
+Persistent sessions are particularly useful if you are trying to run an interactive job on the HPC worker nodes. If you do have access to a HPC you can try this, e.g.:
 
 Enter a tmux session
 
@@ -278,7 +247,7 @@ tmux
 Submit an interactive job
 
 ```
-srun --partition=mrcieu,cpu --account=smed001801 --mem=10GB --time=12:00:00 --cpus-per-task=10 --pty bash -i
+srun --partition=<enter partition> --account=<enter account> --mem=10GB --time=12:00:00 --cpus-per-task=10 --pty bash -i
 ```
 
 Now if you disconnect you can always re-attach to the tmux session.
@@ -286,7 +255,7 @@ Now if you disconnect you can always re-attach to the tmux session.
 Tip: You may wish to add this command as an alias in your `~/.bashrc` file e.g.
 
 ```
-alias interactive_node="srun --partition=mrcieu,cpu --account=smed001801 --mem=10GB --time=12:00:00 --cpus-per-task=10 --pty bash -i"
+alias interactive_node="srun --partition=<enter partition> --account=<enter account> --mem=10GB --time=12:00:00 --cpus-per-task=10 --pty bash -i"
 ```
 
 Now you'll be able to run the command by just running `interactive_node`.
